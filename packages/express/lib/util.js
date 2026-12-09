@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.shrinkStackTrace = shrinkStackTrace;
-function shrinkStackTrace(stack, project_root, limit = 3) {
+export function shrinkStackTrace(stack, project_root, limit = 3) {
     // cut first line
     stack = stack.substr(stack.indexOf('\n') + 1);
     // cut till setError call

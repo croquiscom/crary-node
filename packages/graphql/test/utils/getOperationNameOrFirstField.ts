@@ -1,6 +1,6 @@
 import { parse } from 'graphql';
 import { expect, test } from 'vitest';
-import { getOperationNameOrFirstField } from '../..';
+import { getOperationNameOrFirstField } from '../../src/index.js';
 
 test('string', () => {
   expect(getOperationNameOrFirstField('query MyOp { some_model { id } another_model { id } }')).toBe('MyOp');

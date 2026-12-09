@@ -1,9 +1,6 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.conformInfoToSchema = conformInfoToSchema;
-const delegate_1 = require("@graphql-tools/delegate");
-const graphql_1 = require("graphql");
-function conformInfoToSchema(info, schema, field_name) {
+import { Transformer as DelegateTransformer } from '@graphql-tools/delegate';
+import { Kind, OperationTypeNode } from 'graphql';
+export function conformInfoToSchema(info, schema, field_name) {
     let rootSelectionSet;
     if (field_name) {
         let selections = [];
@@ -16,43 +13,43 @@ function conformInfoToSchema(info, schema, field_name) {
         let selectionSet;
         if (selections.length > 0) {
             selectionSet = {
-                kind: graphql_1.Kind.SELECTION_SET,
+                kind: Kind.SELECTION_SET,
                 selections,
             };
         }
         const rootField = {
-            kind: graphql_1.Kind.FIELD,
+            kind: Kind.FIELD,
             arguments: args,
             selectionSet,
             name: {
-                kind: graphql_1.Kind.NAME,
+                kind: Kind.NAME,
                 value: field_name,
             },
         };
         rootSelectionSet = {
-            kind: graphql_1.Kind.SELECTION_SET,
+            kind: Kind.SELECTION_SET,
             selections: [rootField],
         };
     }
     else {
         rootSelectionSet = {
-            kind: graphql_1.Kind.SELECTION_SET,
+            kind: Kind.SELECTION_SET,
             selections: info.fieldNodes,
         };
     }
     const document = {
-        kind: graphql_1.Kind.DOCUMENT,
+        kind: Kind.DOCUMENT,
         definitions: [
             {
-                kind: graphql_1.Kind.OPERATION_DEFINITION,
-                operation: graphql_1.OperationTypeNode.QUERY,
+                kind: Kind.OPERATION_DEFINITION,
+                operation: OperationTypeNode.QUERY,
                 selectionSet: rootSelectionSet,
                 variableDefinitions: [],
             },
             ...Object.keys(info.fragments).map((fragmentName) => info.fragments[fragmentName]),
         ],
     };
-    const original_request = { document, operationType: graphql_1.OperationTypeNode.QUERY, variables: {} };
+    const original_request = { document, operationType: OperationTypeNode.QUERY, variables: {} };
     const delegation_context = {
         subschema: schema,
         targetSchema: schema,
@@ -61,7 +58,7 @@ function conformInfoToSchema(info, schema, field_name) {
         transforms: [],
         transformedSchema: schema,
     };
-    const transformer = new delegate_1.Transformer(delegation_context);
+    const transformer = new DelegateTransformer(delegation_context);
     const transformed = transformer.transformRequest(original_request);
     const definition = transformed.document.definitions[0];
     return {

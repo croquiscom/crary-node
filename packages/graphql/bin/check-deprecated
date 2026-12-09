@@ -1,4 +1,5 @@
 #!/usr/bin/env node
 
-var path = require('path');
-require(path.resolve(__dirname, '../lib/cli/check-deprecated.js')).run(process.argv);
+import { run } from '../lib/cli/check-deprecated.js';
+
+run(process.argv);

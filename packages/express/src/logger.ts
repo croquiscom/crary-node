@@ -1,11 +1,14 @@
+import { createRequire } from 'node:module';
 import util from 'node:util';
-import { parse as cookie_parse } from 'cookie';
+import { parseCookie } from 'cookie';
 import type express from 'express';
 import log4js from 'log4js';
 import onFinished from 'on-finished';
-import type { IExpressConfig } from './config';
-import { shrinkStackTrace } from './util';
+import type { IExpressConfig } from './config.js';
+import { shrinkStackTrace } from './util.js';
 
+// dd-trace is optional, so load it synchronously only when it is installed
+const require = createRequire(import.meta.url);
 let tracer: any;
 let formats: any;
 try {
@@ -69,7 +72,7 @@ export default (config: IExpressConfig) => {
     }
     let given_session: string | undefined;
     if (req.headers.cookie) {
-      const cookies = cookie_parse(req.headers.cookie);
+      const cookies = parseCookie(req.headers.cookie);
       const raw = cookies[config.session?.name ?? 'connect.sid'];
       if (raw && raw.substring(0, 2) === 's:') {
         given_session = raw.slice(2, raw.lastIndexOf('.'));

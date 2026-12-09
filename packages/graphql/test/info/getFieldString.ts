@@ -1,7 +1,7 @@
 import type { GraphQLResolveInfo } from 'graphql';
 import { buildSchema, graphql, versionInfo } from 'graphql';
 import { expect, test } from 'vitest';
-import { getFieldString } from '../..';
+import { getFieldString } from '../../src/index.js';
 
 const schema = buildSchema(`
 type NestedType {

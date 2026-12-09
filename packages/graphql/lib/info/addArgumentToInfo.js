@@ -1,33 +1,30 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.addArgumentToInfo = addArgumentToInfo;
-const graphql_1 = require("graphql");
-const common_1 = require("./common");
+import { GraphQLBoolean, GraphQLEnumType, GraphQLFloat, GraphQLInt, GraphQLList, GraphQLNonNull, Kind } from 'graphql';
+import { addVariableValue } from './common.js';
 function valueToNode(value, type) {
-    if (type instanceof graphql_1.GraphQLNonNull) {
+    if (type instanceof GraphQLNonNull) {
         return valueToNode(value, type.ofType);
     }
-    else if (type instanceof graphql_1.GraphQLList) {
+    else if (type instanceof GraphQLList) {
         if (!Array.isArray(value)) {
             throw new Error('Value is not array');
         }
         return {
-            kind: graphql_1.Kind.LIST,
+            kind: Kind.LIST,
             values: value.map((item) => valueToNode(item, type.ofType)),
         };
     }
     else {
-        if (type === graphql_1.GraphQLInt) {
-            return { kind: graphql_1.Kind.INT, value: String(value) };
+        if (type === GraphQLInt) {
+            return { kind: Kind.INT, value: String(value) };
         }
-        else if (type === graphql_1.GraphQLFloat) {
-            return { kind: graphql_1.Kind.FLOAT, value: String(value) };
+        else if (type === GraphQLFloat) {
+            return { kind: Kind.FLOAT, value: String(value) };
         }
-        else if (type === graphql_1.GraphQLBoolean) {
-            return { kind: graphql_1.Kind.BOOLEAN, value: Boolean(value) };
+        else if (type === GraphQLBoolean) {
+            return { kind: Kind.BOOLEAN, value: Boolean(value) };
         }
-        else if (type instanceof graphql_1.GraphQLEnumType) {
-            return { kind: graphql_1.Kind.ENUM, value: String(value) };
+        else if (type instanceof GraphQLEnumType) {
+            return { kind: Kind.ENUM, value: String(value) };
         }
         else {
             throw new Error(`unknow type: ${type.toString()}`);
@@ -41,9 +38,9 @@ function addArgumentToFieldNodeAsValue(fieldNode, path, name, value, type) {
             arguments: [
                 ...(fieldNode.arguments || []),
                 {
-                    kind: graphql_1.Kind.ARGUMENT,
+                    kind: Kind.ARGUMENT,
                     name: {
-                        kind: graphql_1.Kind.NAME,
+                        kind: Kind.NAME,
                         value: name,
                     },
                     value: valueToNode(value, type),
@@ -69,11 +66,11 @@ function addArgumentToFieldNodeAsValue(fieldNode, path, name, value, type) {
     };
 }
 function typeToAst(type) {
-    if (type instanceof graphql_1.GraphQLNonNull) {
+    if (type instanceof GraphQLNonNull) {
         const innerType = typeToAst(type.ofType);
-        if (innerType.kind === graphql_1.Kind.LIST_TYPE || innerType.kind === graphql_1.Kind.NAMED_TYPE) {
+        if (innerType.kind === Kind.LIST_TYPE || innerType.kind === Kind.NAMED_TYPE) {
             return {
-                kind: graphql_1.Kind.NON_NULL_TYPE,
+                kind: Kind.NON_NULL_TYPE,
                 type: innerType,
             };
         }
@@ -81,17 +78,17 @@ function typeToAst(type) {
             throw new Error('Incorrect inner non-null type');
         }
     }
-    else if (type instanceof graphql_1.GraphQLList) {
+    else if (type instanceof GraphQLList) {
         return {
-            kind: graphql_1.Kind.LIST_TYPE,
+            kind: Kind.LIST_TYPE,
             type: typeToAst(type.ofType),
         };
     }
     else {
         return {
-            kind: graphql_1.Kind.NAMED_TYPE,
+            kind: Kind.NAMED_TYPE,
             name: {
-                kind: graphql_1.Kind.NAME,
+                kind: Kind.NAME,
                 value: type.toString(),
             },
         };
@@ -104,15 +101,15 @@ function addArgumentToFieldNode(fieldNode, path, name, variable_name) {
             arguments: [
                 ...(fieldNode.arguments || []),
                 {
-                    kind: graphql_1.Kind.ARGUMENT,
+                    kind: Kind.ARGUMENT,
                     name: {
-                        kind: graphql_1.Kind.NAME,
+                        kind: Kind.NAME,
                         value: name,
                     },
                     value: {
-                        kind: graphql_1.Kind.VARIABLE,
+                        kind: Kind.VARIABLE,
                         name: {
-                            kind: graphql_1.Kind.NAME,
+                            kind: Kind.NAME,
                             value: variable_name,
                         },
                     },
@@ -137,7 +134,7 @@ function addArgumentToFieldNode(fieldNode, path, name, variable_name) {
         },
     };
 }
-function addArgumentToInfo(info, name, value, type, options = {}) {
+export function addArgumentToInfo(info, name, value, type, options = {}) {
     if (options.as_value) {
         const path = options.path ? options.path.split('.') : [];
         const fieldNode = addArgumentToFieldNodeAsValue(info.fieldNodes[0], path, name, value, type);
@@ -147,7 +144,7 @@ function addArgumentToInfo(info, name, value, type, options = {}) {
             operation: {
                 ...info.operation,
                 selectionSet: {
-                    kind: graphql_1.Kind.SELECTION_SET,
+                    kind: Kind.SELECTION_SET,
                     selections: [fieldNode],
                 },
             },
@@ -158,12 +155,12 @@ function addArgumentToInfo(info, name, value, type, options = {}) {
         const variableDefinitions = [
             ...(info.operation.variableDefinitions || []),
             {
-                kind: graphql_1.Kind.VARIABLE_DEFINITION,
+                kind: Kind.VARIABLE_DEFINITION,
                 type: typeToAst(type),
                 variable: {
-                    kind: graphql_1.Kind.VARIABLE,
+                    kind: Kind.VARIABLE,
                     name: {
-                        kind: graphql_1.Kind.NAME,
+                        kind: Kind.NAME,
                         value: variable_name,
                     },
                 },
@@ -177,12 +174,12 @@ function addArgumentToInfo(info, name, value, type, options = {}) {
             operation: {
                 ...info.operation,
                 selectionSet: {
-                    kind: graphql_1.Kind.SELECTION_SET,
+                    kind: Kind.SELECTION_SET,
                     selections: [fieldNode],
                 },
                 variableDefinitions,
             },
-            variableValues: (0, common_1.addVariableValue)(info, variable_name, value, type),
+            variableValues: addVariableValue(info, variable_name, value, type),
         };
     }
 }

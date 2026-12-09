@@ -1,4 +1,4 @@
-import type { RequestHandler, Router } from '../../..';
+import type { RequestHandler, Router } from '../../../src/index.js';
 
 const checkItemsLength: RequestHandler = (req, res, next) => {
   if (req.body.items.length < 3) {

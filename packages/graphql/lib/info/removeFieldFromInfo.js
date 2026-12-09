@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.removeFieldFromInfo = removeFieldFromInfo;
-const graphql_1 = require("graphql");
+import { Kind } from 'graphql';
 function removeFieldFromFragment(fragment, name) {
     return {
         ...fragment,
@@ -55,7 +52,7 @@ function removeFieldFromFieldNode(fieldNode, path, name, fragments) {
         return [new_field_node, new_fragments];
     }
 }
-function removeFieldFromInfo(info, name, options = {}) {
+export function removeFieldFromInfo(info, name, options = {}) {
     const path = options.path ? options.path.split('.') : [];
     const [new_field_node, new_fragments] = removeFieldFromFieldNode(info.fieldNodes[0], path, name, info.fragments);
     return {
@@ -65,7 +62,7 @@ function removeFieldFromInfo(info, name, options = {}) {
         operation: {
             ...info.operation,
             selectionSet: {
-                kind: graphql_1.Kind.SELECTION_SET,
+                kind: Kind.SELECTION_SET,
                 selections: [new_field_node],
             },
         },

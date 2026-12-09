@@ -14,7 +14,7 @@ import {
   visit,
   visitWithTypeInfo,
 } from 'graphql';
-import { COLORS } from './common';
+import { COLORS } from './common.js';
 
 function isDeprecated(directives: readonly ConstDirectiveNode[] | undefined) {
   for (const directive of directives || []) {

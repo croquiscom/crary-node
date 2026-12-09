@@ -6,10 +6,10 @@ import cookieParser from 'cookie-parser';
 import express, { type ErrorRequestHandler } from 'express';
 import expressSession from 'express-session';
 import { hidePoweredBy } from 'helmet';
-import Redis from 'ioredis';
-import type { IExpressConfig } from './config';
-import logger from './logger';
-import * as response from './response';
+import { Redis } from 'ioredis';
+import type { IExpressConfig } from './config.js';
+import logger from './logger.js';
+import * as response from './response.js';
 
 function wrapPromise(args: any[]): any {
   if (args.length > 0) {

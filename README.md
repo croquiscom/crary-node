@@ -8,6 +8,8 @@
 | [@croquiscom/crary-graphql](packages/graphql) | graphql extension |
 | [@croquiscom/crary-util](packages/util)       | utilities         |
 
+The packages are ES modules and need Node.js 22.15 or later. CommonJS code can load them with `require()`.
+
 ## Development
 
 This is a [pnpm workspace](https://pnpm.io/workspaces).

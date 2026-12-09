@@ -3,7 +3,7 @@ import type { DeepPartial } from 'ts-essentials';
  * 해당 디렉토리에 있는 설정값을 읽는다.
  *
  * 사용방법
- * - `const Config = loadConfig<typeof BaseConfig>(__dirname);`
+ * - `const Config = loadConfig<typeof BaseConfig>(import.meta.dirname);`
  *
  * 기본적으로 default.js 파일을 읽는다. 추가로 <env>.js 파일의 내용을 읽어 덮어 쓴다.
  * getAltEnv 인자를 제공하면 <env>.js 파일이 없을 경우 대체해서 읽을 파일을 지정할 수 있다.

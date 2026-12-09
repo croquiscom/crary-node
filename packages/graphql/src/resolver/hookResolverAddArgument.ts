@@ -1,6 +1,6 @@
 import type { GraphQLField, GraphQLInputType } from 'graphql';
 import { defaultFieldResolver } from 'graphql';
-import { addArgumentToInfo } from '../info';
+import { addArgumentToInfo } from '../info/index.js';
 
 export function hookResolverAddArgument(
   field: GraphQLField<any, any>,

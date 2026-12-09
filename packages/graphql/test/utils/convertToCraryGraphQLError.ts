@@ -1,6 +1,6 @@
 import { GraphQLError } from 'graphql';
 import { expect, test } from 'vitest';
-import { convertToCraryGraphQLError } from '../..';
+import { convertToCraryGraphQLError } from '../../src/index.js';
 
 test('기본', () => {
   const error = convertToCraryGraphQLError({ message: 'User does not exist' });

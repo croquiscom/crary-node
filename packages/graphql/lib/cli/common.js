@@ -1,8 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.COLORS = void 0;
-exports.extractQueryList = extractQueryList;
-function extractQueryList(text) {
+export function extractQueryList(text) {
     return text
         .split('\n')
         .map((str) => str
@@ -17,7 +13,7 @@ function extractQueryList(text) {
         .trim()
         .split('\n');
 }
-exports.COLORS = {
+export const COLORS = {
     RED: '\x1b[31m',
     GREEN: '\x1b[32m',
     BLUE: '\x1b[34m',

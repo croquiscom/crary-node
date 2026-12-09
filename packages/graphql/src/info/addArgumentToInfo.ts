@@ -1,6 +1,6 @@
 import type { FieldNode, GraphQLInputType, GraphQLResolveInfo, TypeNode, ValueNode } from 'graphql';
 import { GraphQLBoolean, GraphQLEnumType, GraphQLFloat, GraphQLInt, GraphQLList, GraphQLNonNull, Kind } from 'graphql';
-import { addVariableValue } from './common';
+import { addVariableValue } from './common.js';
 
 export interface IAddArgumentToInfoOptions {
   path?: string;

@@ -1,6 +1,6 @@
 import { GraphQLBoolean, GraphQLInt, GraphQLObjectType, GraphQLSchema, graphql } from 'graphql';
 import { describe, expect, test } from 'vitest';
-import { CrJson } from '../..';
+import { CrJson } from '../../src/index.js';
 
 describe('serialize', () => {
   test('number', async () => {

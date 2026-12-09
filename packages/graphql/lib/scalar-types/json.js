@@ -1,34 +1,31 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.CrJson = void 0;
-const graphql_1 = require("graphql");
-const error_1 = require("graphql/error");
-const language_1 = require("graphql/language");
+import { GraphQLScalarType } from 'graphql';
+import { GraphQLError } from 'graphql/error';
+import { Kind } from 'graphql/language';
 function parseLiteral(valueAST, variables) {
     switch (valueAST.kind) {
-        case language_1.Kind.STRING:
-        case language_1.Kind.BOOLEAN:
+        case Kind.STRING:
+        case Kind.BOOLEAN:
             return valueAST.value;
-        case language_1.Kind.INT:
-        case language_1.Kind.FLOAT:
+        case Kind.INT:
+        case Kind.FLOAT:
             return parseFloat(valueAST.value);
-        case language_1.Kind.NULL:
+        case Kind.NULL:
             return null;
-        case language_1.Kind.OBJECT: {
+        case Kind.OBJECT: {
             const result = {};
             valueAST.fields.forEach((field) => {
                 result[field.name.value] = parseLiteral(field.value, variables);
             });
             return result;
         }
-        case language_1.Kind.LIST:
+        case Kind.LIST:
             return valueAST.values.map((v) => parseLiteral(v, variables));
-        case language_1.Kind.VARIABLE:
+        case Kind.VARIABLE:
             return variables ? variables[valueAST.name.value] : undefined;
     }
-    throw new error_1.GraphQLError(`Do not support ${valueAST.kind} type`);
+    throw new GraphQLError(`Do not support ${valueAST.kind} type`);
 }
-exports.CrJson = new graphql_1.GraphQLScalarType({
+export const CrJson = new GraphQLScalarType({
     name: 'CrJson',
     description: 'Serve JSON object',
     serialize(value) {

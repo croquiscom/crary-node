@@ -1,6 +1,7 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.loadConfig = loadConfig;
+import { createRequire } from 'node:module';
+// loadConfig is synchronous, so config files are loaded with require().
+// Node.js can require() both CommonJS and ES module config files.
+const require = createRequire(import.meta.url);
 function cloneDeep(obj) {
     if (!obj) {
         return obj;
@@ -62,7 +63,7 @@ function defaultGetAltEnv(env) {
  * 해당 디렉토리에 있는 설정값을 읽는다.
  *
  * 사용방법
- * - `const Config = loadConfig<typeof BaseConfig>(__dirname);`
+ * - `const Config = loadConfig<typeof BaseConfig>(import.meta.dirname);`
  *
  * 기본적으로 default.js 파일을 읽는다. 추가로 <env>.js 파일의 내용을 읽어 덮어 쓴다.
  * getAltEnv 인자를 제공하면 <env>.js 파일이 없을 경우 대체해서 읽을 파일을 지정할 수 있다.
@@ -73,7 +74,7 @@ function defaultGetAltEnv(env) {
  * * dev-xxx -> dev-default 또는 alpha (dev-xxx가 존재하면 dev-default는 읽지 않는다.)
  * * real-dev-xxx -> real-dev-default 또는 real-alpha
  */
-function loadConfig(dir, getAltEnv = defaultGetAltEnv, env_for_test) {
+export function loadConfig(dir, getAltEnv = defaultGetAltEnv, env_for_test) {
     const env = env_for_test || process.env.NODE_ENV;
     const base = cloneDeep(require(`${dir}/default`).default);
     if (env) {

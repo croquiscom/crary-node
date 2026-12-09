@@ -1,2 +1,2 @@
-export * from './config';
-export * from './fetch';
+export * from './config.js';
+export * from './fetch.js';
