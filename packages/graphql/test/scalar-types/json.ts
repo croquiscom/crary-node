@@ -1,5 +1,5 @@
-import { expect } from 'chai';
-import { graphql, GraphQLBoolean, GraphQLInt, GraphQLObjectType, GraphQLSchema } from 'graphql';
+import { GraphQLBoolean, GraphQLInt, GraphQLObjectType, GraphQLSchema, graphql } from 'graphql';
+import { describe, expect, it } from 'vitest';
 import { CrJson } from '../..';
 
 describe('CrJson', () => {

@@ -30,7 +30,7 @@ function valueToNode(value, type) {
             return { kind: graphql_1.Kind.ENUM, value: String(value) };
         }
         else {
-            throw new Error('unknow type: ' + type.toString());
+            throw new Error(`unknow type: ${type.toString()}`);
         }
     }
 }

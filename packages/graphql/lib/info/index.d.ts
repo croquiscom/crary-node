@@ -1,16 +1,15 @@
-import type { GraphQLInputType, GraphQLResolveInfo } from 'graphql';
-import { GraphQLSchema } from 'graphql';
-import { addArgumentToInfo, IAddArgumentToInfoOptions } from './addArgumentToInfo';
+import type { GraphQLInputType, GraphQLResolveInfo, GraphQLSchema } from 'graphql';
+import { addArgumentToInfo, type IAddArgumentToInfoOptions } from './addArgumentToInfo';
 export { addArgumentToInfo };
-import { addFieldToInfo, IAddFieldToInfoOptions } from './addFieldToInfo';
+import { addFieldToInfo, type IAddFieldToInfoOptions } from './addFieldToInfo';
 export { addFieldToInfo };
 import { conformInfoToSchema } from './conformInfoToSchema';
-export { conformInfoToSchema };
 export { getFieldList, getFieldList1st } from './getFieldList';
 export { getFieldString } from './getFieldString';
+export { conformInfoToSchema };
 import { removeArgumentFromInfo } from './removeArgumentFromInfo';
 export { removeArgumentFromInfo };
-import { removeFieldFromInfo, IRemoveFieldFromInfoOptions } from './removeFieldFromInfo';
+import { type IRemoveFieldFromInfoOptions, removeFieldFromInfo } from './removeFieldFromInfo';
 export { removeFieldFromInfo };
 export interface IGraphQLResolveInfoMethods {
     addArgument(name: string, value: any, type: GraphQLInputType, options?: IAddArgumentToInfoOptions): this;

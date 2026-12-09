@@ -1,5 +1,5 @@
-import { expect } from 'chai';
 import { parse } from 'graphql';
+import { describe, expect, it } from 'vitest';
 import { getOperationName } from '../..';
 
 describe('getOperationName', () => {

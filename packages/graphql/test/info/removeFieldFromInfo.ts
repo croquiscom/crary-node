@@ -1,6 +1,6 @@
-import { expect } from 'chai';
 import type { DocumentNode, GraphQLResolveInfo } from 'graphql';
 import { buildSchema, graphql, Kind, print } from 'graphql';
+import { describe, expect, it } from 'vitest';
 import { getFieldList, removeFieldFromInfo, wrapInfo } from '../..';
 
 const schema = buildSchema(`

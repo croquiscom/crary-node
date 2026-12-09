@@ -1,5 +1,5 @@
 import type { GraphQLField, GraphQLFieldResolver, GraphQLResolveInfo } from 'graphql';
-import { IGraphQLResolveInfoMethods } from '../info';
+import { type IGraphQLResolveInfoMethods } from '../info';
 type ResolverHookFunction = (source: any, args: {
     [argName: string]: any;
 }, context: any, info: GraphQLResolveInfo & IGraphQLResolveInfoMethods, resolve: GraphQLFieldResolver<any, any>) => any | Promise<any>;

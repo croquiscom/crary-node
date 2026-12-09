@@ -35,7 +35,6 @@ function merge<T extends Record<string, any>>(obj: T, other: T | null) {
 function loadConfigByList(dir: string, file_list: string[]) {
   for (const file of file_list) {
     try {
-      // eslint-disable-next-line @typescript-eslint/no-require-imports
       const config = require(`${dir}/${file}`).default;
       return config;
     } catch {
@@ -79,7 +78,6 @@ export function loadConfig<T extends Record<string, any>>(
   env_for_test?: string,
 ): T {
   const env = env_for_test || process.env.NODE_ENV;
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   const base = cloneDeep(require(`${dir}/default`).default as T);
 
   if (env) {

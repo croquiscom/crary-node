@@ -1,6 +1,6 @@
 import { stitchSchemas } from '@graphql-tools/stitch';
-import { expect } from 'chai';
 import { buildSchema, graphql } from 'graphql';
+import { describe, expect, it } from 'vitest';
 import { conformInfoToSchema, getFieldString, wrapInfo } from '../..';
 
 const product_schema = buildSchema(`

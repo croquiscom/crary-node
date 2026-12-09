@@ -1,9 +1,10 @@
-import express from 'express';
-import { type ParamsDictionary, type PathParams } from 'express-serve-static-core';
-import { type ParsedQs } from 'qs';
+import type express from 'express';
+import type { ParamsDictionary, PathParams } from 'express-serve-static-core';
+import type { ParsedQs } from 'qs';
 import createApp from './create_app';
-export { createApp };
+
 export { shrinkStackTrace } from './util';
+export { createApp };
 
 export type Router = express.Router;
 export type Request = express.Request;
@@ -43,7 +44,6 @@ declare module 'express-serve-static-core' {
     deletePromise: PromiseRouterMatcher<this>;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-shadow
   export interface Request {
     skip_logging?: boolean;
 
@@ -53,7 +53,6 @@ declare module 'express-serve-static-core' {
     files?: object;
   }
 
-  // eslint-disable-next-line @typescript-eslint/no-shadow
   export interface Response {
     result_for_logging?: object;
 

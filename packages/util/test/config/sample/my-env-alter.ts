@@ -1,4 +1,4 @@
-import { BaseConfigType } from './default';
+import type { BaseConfigType } from './default';
 import MyEnvConfig from './my-env';
 
 const Config: BaseConfigType = {

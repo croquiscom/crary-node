@@ -34,7 +34,6 @@ function merge(obj, other) {
 function loadConfigByList(dir, file_list) {
     for (const file of file_list) {
         try {
-            // eslint-disable-next-line @typescript-eslint/no-require-imports
             const config = require(`${dir}/${file}`).default;
             return config;
         }
@@ -76,7 +75,6 @@ function defaultGetAltEnv(env) {
  */
 function loadConfig(dir, getAltEnv = defaultGetAltEnv, env_for_test) {
     const env = env_for_test || process.env.NODE_ENV;
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
     const base = cloneDeep(require(`${dir}/default`).default);
     if (env) {
         try {

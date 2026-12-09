@@ -28,7 +28,7 @@ function valueToNode(value: any, type: GraphQLInputType): ValueNode {
     } else if (type instanceof GraphQLEnumType) {
       return { kind: Kind.ENUM, value: String(value) };
     } else {
-      throw new Error('unknow type: ' + type.toString());
+      throw new Error(`unknow type: ${type.toString()}`);
     }
   }
 }

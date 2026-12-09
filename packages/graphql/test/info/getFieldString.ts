@@ -1,6 +1,6 @@
-import { expect } from 'chai';
 import type { GraphQLResolveInfo } from 'graphql';
 import { buildSchema, graphql, versionInfo } from 'graphql';
+import { describe, expect, it } from 'vitest';
 import { getFieldString } from '../..';
 
 const schema = buildSchema(`

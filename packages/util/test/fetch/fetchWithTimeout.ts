@@ -1,13 +1,13 @@
 import http from 'node:http';
-import { AddressInfo } from 'node:net';
-import { expect } from 'chai';
+import type { AddressInfo } from 'node:net';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { fetchWithTimeout } from '../../src';
 
 describe('fetchWithTimeout', () => {
   let server: http.Server;
   let base_url: string;
 
-  before(async () => {
+  beforeAll(async () => {
     server = http.createServer((req, res) => {
       const params = new URL(req.url ?? '/', 'http://localhost').searchParams;
       const delay = Number(params.get('delay') ?? 0);
@@ -24,7 +24,7 @@ describe('fetchWithTimeout', () => {
     base_url = `http://127.0.0.1:${(server.address() as AddressInfo).port}`;
   });
 
-  after(async () => {
+  afterAll(async () => {
     server.closeAllConnections();
     await new Promise((resolve) => server.close(resolve));
   });

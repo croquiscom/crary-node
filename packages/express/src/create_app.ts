@@ -1,15 +1,13 @@
-/* eslint-disable prefer-spread */
-
-import os from 'os';
+import os from 'node:os';
 import { json, urlencoded } from 'body-parser';
 import compression from 'compression';
 import { RedisStore } from 'connect-redis';
 import cookieParser from 'cookie-parser';
-import express, { ErrorRequestHandler } from 'express';
+import express, { type ErrorRequestHandler } from 'express';
 import expressSession from 'express-session';
 import { hidePoweredBy } from 'helmet';
 import Redis from 'ioredis';
-import { IExpressConfig } from './config';
+import type { IExpressConfig } from './config';
 import logger from './logger';
 import * as response from './response';
 
@@ -131,7 +129,6 @@ function installCheck(router: express.Router, config: IExpressConfig) {
       uptime: process.uptime(),
       worker_num,
     };
-    // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (req.session == null) {
       data.session = false;
       res.status(400);

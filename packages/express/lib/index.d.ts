@@ -1,9 +1,9 @@
-import express from 'express';
-import { type ParamsDictionary, type PathParams } from 'express-serve-static-core';
-import { type ParsedQs } from 'qs';
+import type express from 'express';
+import type { ParamsDictionary, PathParams } from 'express-serve-static-core';
+import type { ParsedQs } from 'qs';
 import createApp from './create_app';
-export { createApp };
 export { shrinkStackTrace } from './util';
+export { createApp };
 export type Router = express.Router;
 export type Request = express.Request;
 export type Response = express.Response;

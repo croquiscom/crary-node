@@ -1,6 +1,6 @@
 import type { GraphQLField, GraphQLFieldResolver, GraphQLResolveInfo } from 'graphql';
 import { defaultFieldResolver } from 'graphql';
-import { IGraphQLResolveInfoMethods, wrapInfo } from '../info';
+import { type IGraphQLResolveInfoMethods, wrapInfo } from '../info';
 
 type ResolverHookFunction = (
   source: any,
