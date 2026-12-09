@@ -101,7 +101,7 @@ test('omit unknown field', async () => {
     contextValue: {},
     variableValues: {},
   });
-  expect(result).toEqual({
+  expect(structuredClone(result)).toStrictEqual({
     data: {
       user: {
         id: 1,
@@ -186,7 +186,7 @@ test('process fragment', async () => {
     contextValue: {},
     variableValues: {},
   });
-  expect(result).toEqual({
+  expect(structuredClone(result)).toStrictEqual({
     data: {
       user: {
         order: {
@@ -268,7 +268,7 @@ test('process fragment with other field name', async () => {
     contextValue: {},
     variableValues: {},
   });
-  expect(result).toEqual({
+  expect(structuredClone(result)).toStrictEqual({
     data: {
       user: {
         my_order: {
@@ -349,7 +349,7 @@ test('wrap', async () => {
     contextValue: {},
     variableValues: {},
   });
-  expect(result).toEqual({
+  expect(structuredClone(result)).toStrictEqual({
     data: {
       user: {
         id: 1,

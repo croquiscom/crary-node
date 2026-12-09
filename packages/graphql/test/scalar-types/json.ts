@@ -16,7 +16,7 @@ describe('serialize', () => {
       }),
     });
     const result = await graphql({ schema, source: '{ query }' });
-    expect(result.data).toEqual({ query: 152.73 });
+    expect(structuredClone(result.data)).toStrictEqual({ query: 152.73 });
     expect(result).not.toHaveProperty('errors');
   });
 
@@ -33,7 +33,7 @@ describe('serialize', () => {
       }),
     });
     const result = await graphql({ schema, source: '{ query }' });
-    expect(result.data).toEqual({ query: 'hello' });
+    expect(structuredClone(result.data)).toStrictEqual({ query: 'hello' });
     expect(result).not.toHaveProperty('errors');
   });
 
@@ -50,7 +50,7 @@ describe('serialize', () => {
       }),
     });
     const result = await graphql({ schema, source: '{ query }' });
-    expect(result.data).toEqual({ query: { foo: 59.12, bar: 'hello', doe: null } });
+    expect(structuredClone(result.data)).toStrictEqual({ query: { foo: 59.12, bar: 'hello', doe: null } });
     expect(result).not.toHaveProperty('errors');
   });
 });
@@ -84,7 +84,7 @@ describe('parseValue', () => {
         input: 152.73,
       },
     });
-    expect(result.data).toEqual({ query: true });
+    expect(structuredClone(result.data)).toStrictEqual({ query: true });
     expect(result).not.toHaveProperty('errors');
     expect(value).toBe(152.73);
   });
@@ -117,7 +117,7 @@ describe('parseValue', () => {
         input: 'hello',
       },
     });
-    expect(result.data).toEqual({ query: true });
+    expect(structuredClone(result.data)).toStrictEqual({ query: true });
     expect(result).not.toHaveProperty('errors');
     expect(value).toBe('hello');
   });
@@ -150,7 +150,7 @@ describe('parseValue', () => {
         input: { foo: 59.12, bar: 'hello', doe: null },
       },
     });
-    expect(result.data).toEqual({ query: true });
+    expect(structuredClone(result.data)).toStrictEqual({ query: true });
     expect(result).not.toHaveProperty('errors');
     expect(value).toStrictEqual({ foo: 59.12, bar: 'hello', doe: null });
   });
@@ -186,7 +186,7 @@ describe('parseLiteral', () => {
         }
       `,
     });
-    expect(result.data).toEqual({ query: true });
+    expect(structuredClone(result.data)).toStrictEqual({ query: true });
     expect(result).not.toHaveProperty('errors');
     expect(value).toBe(152);
   });
@@ -220,7 +220,7 @@ describe('parseLiteral', () => {
         }
       `,
     });
-    expect(result.data).toEqual({ query: true });
+    expect(structuredClone(result.data)).toStrictEqual({ query: true });
     expect(result).not.toHaveProperty('errors');
     expect(value).toBe(152.73);
   });
@@ -254,7 +254,7 @@ describe('parseLiteral', () => {
         }
       `,
     });
-    expect(result.data).toEqual({ query: true });
+    expect(structuredClone(result.data)).toStrictEqual({ query: true });
     expect(result).not.toHaveProperty('errors');
     expect(value).toBe('hello');
   });
@@ -288,7 +288,7 @@ describe('parseLiteral', () => {
         }
       `,
     });
-    expect(result.data).toEqual({ query: true });
+    expect(structuredClone(result.data)).toStrictEqual({ query: true });
     expect(result).not.toHaveProperty('errors');
     expect(value).toBe(null);
   });
@@ -322,7 +322,7 @@ describe('parseLiteral', () => {
         }
       `,
     });
-    expect(result.data).toEqual({ query: true });
+    expect(structuredClone(result.data)).toStrictEqual({ query: true });
     expect(result).not.toHaveProperty('errors');
     expect(value).toBe(true);
   });
@@ -405,7 +405,7 @@ describe('parseLiteral', () => {
       `,
       variableValues: { var: 59 },
     });
-    expect(result.data).toEqual({ query: true });
+    expect(structuredClone(result.data)).toStrictEqual({ query: true });
     expect(result).not.toHaveProperty('errors');
     expect(value).toStrictEqual({
       false: false,

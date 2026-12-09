@@ -18,7 +18,7 @@ test('hook', async () => {
   let called = false;
   const originalResolve = (source: any, args: any, context: any, info: GraphQLResolveInfo) => {
     expect(called).toBe(false);
-    expect(args).toEqual({ text: 'my' });
+    expect(structuredClone(args)).toStrictEqual({ text: 'my' });
     const document: DocumentNode = {
       definitions: [info.operation],
       kind: Kind.DOCUMENT,
@@ -32,6 +32,6 @@ test('hook', async () => {
   hookResolverAddArgument(schema.getQueryType()!.getFields().getProducts, 'limit', 5, GraphQLInt);
   const query = 'query($text: String) { getProducts(text: $text) { id name } }';
   const result = await graphql({ schema, source: query, variableValues: { text: 'my' } });
-  expect(result).toEqual({ data: { getProducts: [] } });
+  expect(structuredClone(result)).toStrictEqual({ data: { getProducts: [] } });
   expect(called).toBe(true);
 });

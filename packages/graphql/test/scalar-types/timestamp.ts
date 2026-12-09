@@ -17,7 +17,7 @@ describe('serialize', () => {
       }),
     });
     const result = await graphql({ schema, source: '{ query }' });
-    expect(result.data).toEqual({ query: date.getTime() });
+    expect(structuredClone(result.data)).toStrictEqual({ query: date.getTime() });
     expect(result).not.toHaveProperty('errors');
   });
 
@@ -35,7 +35,7 @@ describe('serialize', () => {
       }),
     });
     const result = await graphql({ schema, source: '{ query }' });
-    expect(result.data).toEqual({ query: null });
+    expect(structuredClone(result.data)).toStrictEqual({ query: null });
     expect(result.errors![0].message).toBe('Value is not a valid Date');
   });
 
@@ -53,7 +53,7 @@ describe('serialize', () => {
       }),
     });
     const result = await graphql({ schema, source: '{ query }' });
-    expect(result.data).toEqual({ query: date.getTime() });
+    expect(structuredClone(result.data)).toStrictEqual({ query: date.getTime() });
     expect(result).not.toHaveProperty('errors');
   });
 });
@@ -88,7 +88,7 @@ describe('parseValue', () => {
         input: date.getTime(),
       },
     });
-    expect(result.data).toEqual({ query: true });
+    expect(structuredClone(result.data)).toStrictEqual({ query: true });
     expect(result).not.toHaveProperty('errors');
     expect(value).toBeInstanceOf(Date);
     expect(value).toStrictEqual(date);
@@ -193,7 +193,7 @@ describe('parseLiteral', () => {
       }),
     });
     const result = await graphql({ schema, source: `{ query(input: ${date.getTime()}) }` });
-    expect(result.data).toEqual({ query: true });
+    expect(structuredClone(result.data)).toStrictEqual({ query: true });
     expect(result).not.toHaveProperty('errors');
     expect(value).toBeInstanceOf(Date);
     expect(value).toStrictEqual(date);
