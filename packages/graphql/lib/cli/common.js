@@ -11,7 +11,8 @@ export function extractQueryList(text) {
         .replace(/✓query /g, '\nquery ')
         .replace(/✓fragment /g, '\nfragment ')
         .trim()
-        .split('\n');
+        .split('\n')
+        .map((query) => query.trim());
 }
 export const COLORS = {
     RED: '\x1b[31m',

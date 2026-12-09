@@ -1,0 +1,26 @@
+type Query {
+  user(id: ID!, name: String @deprecated(reason: "use id")): User
+  users(filter: UserFilter): [User!]!
+  legacyUsers: [User!]! @deprecated(reason: "use users")
+}
+
+type User {
+  id: ID!
+  name: String
+  nickname: String @deprecated(reason: "use name")
+  posts: [Post!]!
+}
+
+type Post {
+  id: ID!
+  title: String
+}
+
+input UserFilter {
+  name: String
+  age: Int
+}
+
+type Unused {
+  id: ID!
+}

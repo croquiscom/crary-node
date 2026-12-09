@@ -1,0 +1,20 @@
+query getUser {
+  user(id: "1") {
+    id
+    name
+  }
+}
+
+query getUserByName {
+  user(id: "1", name: "crary") {
+    nickname
+  }
+}
+mutation noop {
+  __typename
+}
+query legacy {
+  legacyUsers {
+    id
+  }
+}

@@ -22,7 +22,8 @@
     "prepublishOnly": "pnpm run build",
     "build": "rimraf lib && tsc -p src/tsconfig.build.json",
     "test:type": "tsc --noEmit",
-    "test": "pnpm run test:type"
+    "test:unit": "vitest run",
+    "test": "pnpm run test:type && pnpm run test:unit"
   },
   "repository": {
     "type": "git",
@@ -58,6 +59,7 @@
     "@types/on-finished": "^2.3.5",
     "@types/qs": "^6.15.1",
     "rimraf": "^6.1.4",
-    "typescript": "^7.0.2"
+    "typescript": "^7.0.2",
+    "vitest": "^5.1.2"
   }
 }
