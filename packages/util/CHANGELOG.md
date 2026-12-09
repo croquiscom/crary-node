@@ -1,5 +1,15 @@
 # @croquiscom/crary-util
 
+## 3.0.0
+
+### Major Changes
+
+- 0d6db06: Publish as ES modules only and require Node.js 22.15 or later.
+  
+  - The packages now have `"type": "module"` and an `exports` map. Only the package root can be imported.
+  - CommonJS code can still load them with `require()`, which Node.js supports for ES modules.
+- 0d6db06: `loadConfig()` reads config files written as either CommonJS or ES modules. In an ES module, pass `import.meta.dirname` instead of `__dirname`.
+
 ## 2.1.1
 
 ### Patch Changes
