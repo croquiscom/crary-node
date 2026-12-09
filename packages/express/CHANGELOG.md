@@ -1,5 +1,11 @@
 # @croquiscom/crary-express
 
+## 2.5.1
+
+### Patch Changes
+
+- dc2c0f1: Build with TypeScript 7 (target ES2023, still CommonJS). The published API is unchanged.
+
 ## 2.5.0
 
 ### Minor Changes

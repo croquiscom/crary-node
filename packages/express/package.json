@@ -1,6 +1,6 @@
 {
   "name": "@croquiscom/crary-express",
-  "version": "2.5.0",
+  "version": "2.5.1",
   "description": "Croquis's library - express extension",
   "engines": {
     "node": ">=22"
