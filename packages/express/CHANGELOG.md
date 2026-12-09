@@ -1,5 +1,19 @@
 # @croquiscom/crary-express
 
+## 3.0.0
+
+### Major Changes
+
+- 0d6db06: Publish as ES modules only and require Node.js 22.15 or later.
+  
+  - The packages now have `"type": "module"` and an `exports` map. Only the package root can be imported.
+  - CommonJS code can still load them with `require()`, which Node.js supports for ES modules.
+- 0d6db06: Store sessions with `redis` (node-redis) and `connect-redis` 11 instead of `ioredis`, and update `cookie` to 2.
+  
+  - The session options (`redis.host`, `redis.port`, `redis.db`, `redis_connection_name`) are unchanged, and `redis.password` is now applied.
+  - The Redis client reconnects by itself and logs connection errors.
+  - The client is available as `app.session_redis_client`, for example to close it on shutdown.
+
 ## 2.5.1
 
 ### Patch Changes

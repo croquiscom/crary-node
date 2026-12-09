@@ -1,5 +1,19 @@
 # @croquiscom/crary-graphql
 
+## 3.0.0
+
+### Major Changes
+
+- 0d6db06: Publish as ES modules only and require Node.js 22.15 or later.
+  
+  - The packages now have `"type": "module"` and an `exports` map. Only the package root can be imported.
+  - CommonJS code can still load them with `require()`, which Node.js supports for ES modules.
+- 0d6db06: Update `@graphql-tools/delegate` to 13.
+
+### Patch Changes
+
+- 0d6db06: `check-deprecated` no longer prints trailing spaces after each query.
+
 ## 2.0.1
 
 ### Patch Changes

@@ -1,6 +1,6 @@
 {
   "name": "@croquiscom/crary-graphql",
-  "version": "2.0.1",
+  "version": "3.0.0",
   "description": "Croquis's library - graphql extension",
   "engines": {
     "node": ">=22.15"
