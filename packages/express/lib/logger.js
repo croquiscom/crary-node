@@ -3,17 +3,15 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-const util_1 = __importDefault(require("util"));
+const node_util_1 = __importDefault(require("node:util"));
 const cookie_1 = require("cookie");
 const log4js_1 = __importDefault(require("log4js"));
 const on_finished_1 = __importDefault(require("on-finished"));
-const util_2 = require("./util");
+const util_1 = require("./util");
 let tracer;
 let formats;
 try {
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
     tracer = require('dd-trace');
-    // eslint-disable-next-line @typescript-eslint/no-require-imports
     formats = require('dd-trace/ext/formats');
 }
 catch {
@@ -39,7 +37,7 @@ log4js_1.default.addLayout('json', () => {
 exports.default = (config) => {
     log4js_1.default.configure(config.log4js_config);
     const logger = log4js_1.default.getLogger(config.project_name || 'express');
-    const project_root = config.project_root + '/';
+    const project_root = `${config.project_root}/`;
     const format = (req, res) => {
         if (req.skip_logging) {
             return '';
@@ -55,7 +53,7 @@ exports.default = (config) => {
             error_ignorable = e.ignorable;
             error_message = e._code || e.message;
             if (!e._code && e.stack) {
-                error_stack = (0, util_2.shrinkStackTrace)(e.stack, project_root, 3);
+                error_stack = (0, util_1.shrinkStackTrace)(e.stack, project_root, 3);
             }
             e = e.cause;
             if (e) {
@@ -105,7 +103,7 @@ exports.default = (config) => {
                     error_ignorable: this.O.i,
                 };
             },
-            [util_1.default.inspect.custom]() {
+            [node_util_1.default.inspect.custom]() {
                 let msg = `<${this.C.s.substr(0, 6)}> [${this.C.t}ms] ${this.C.a} - -`;
                 msg += ` "${this.I.m} ${this.I.u} HTTP/${this.I.v}" ${this.O.s} ${this.O.l} "${this.I.r}" "${this.I.a}"`;
                 msg += `\n\tI] q: ${JSON.stringify(this.I.q)}, b: ${JSON.stringify(this.I.b)}, f: ${JSON.stringify(this.I.f)}`;
@@ -120,7 +118,7 @@ exports.default = (config) => {
                     if (this.O.es) {
                         msg += this.O.es
                             .map((line) => {
-                            return '\n\t' + line;
+                            return `\n\t${line}`;
                         })
                             .join('');
                     }
@@ -153,7 +151,7 @@ exports.default = (config) => {
                 // url
                 u: url,
                 // http_version
-                v: req.httpVersionMajor + '.' + req.httpVersionMinor,
+                v: `${req.httpVersionMajor}.${req.httpVersionMinor}`,
             },
             // output(response)
             O: {
@@ -168,7 +166,7 @@ exports.default = (config) => {
                 // error.ignorable
                 i: error_ignorable,
                 // content_length
-                l: (res.__headers && res.__headers['Content-Length']) || '-',
+                l: res.__headers?.['Content-Length'] || '-',
                 // result
                 r: res.result_for_logging || res.result,
                 // status

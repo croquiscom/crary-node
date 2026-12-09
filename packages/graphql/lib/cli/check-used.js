@@ -4,7 +4,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.run = run;
-const promises_1 = __importDefault(require("fs/promises"));
+const promises_1 = __importDefault(require("node:fs/promises"));
 const graphql_1 = require("graphql");
 const common_1 = require("./common");
 function isDeprecated(directives) {
@@ -147,7 +147,6 @@ function showOfTypeOrField(schema, type_or_field) {
             showType(type);
             const field_name = type_or_field.split('.')[1];
             const field = type.getFields()[field_name];
-            // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
             if (field) {
                 const query_list = field.extensions.query_list || [];
                 showQueryList(query_list);

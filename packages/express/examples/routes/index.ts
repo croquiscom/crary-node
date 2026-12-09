@@ -1,4 +1,4 @@
-import { Router } from '../..';
+import type { Router } from '../..';
 
 import routes_api from './api';
 

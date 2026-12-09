@@ -1,4 +1,4 @@
-import { Router } from '../../..';
+import type { Router } from '../../..';
 
 import routes_hello from './hello';
 import routes_logging from './logging';

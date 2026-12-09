@@ -9,6 +9,8 @@ const graphql_1 = require("graphql");
  * extensions에 있는 code/ignorable를 로그 남길 때 사용할 수 있도록 구성한다.
  */
 class CraryGraphQLError extends graphql_1.GraphQLError {
+    code;
+    ignorable;
     constructor(graphql_error_object) {
         const { ...extensions } = graphql_error_object.extensions ?? {};
         delete extensions.stack;

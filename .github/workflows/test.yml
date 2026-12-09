@@ -16,20 +16,15 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
+      # installs Node.js from .nvmrc and pnpm from packageManager, then runs pnpm install --frozen-lockfile
+      - name: Setup pnpm
+        uses: pnpm/setup@v3
         with:
-          node-version: '24'
-
-      - name: Install packages
-        run: |
-          npm install
-          (cd packages/express ; npm install)
-          (cd packages/graphql ; npm install)
-          (cd packages/util ; npm install)
+          cache: true
+          require-lockfile: true
 
       - name: Run test
-        run: |
-          (cd packages/express ; npm test)
-          (cd packages/graphql ; npm test)
-          (cd packages/util ; npm test)
+        run: pnpm test
+
+      - name: Build
+        run: pnpm run build

@@ -1,15 +1,13 @@
-import { expect } from 'chai';
 import { parse } from 'graphql';
+import { expect, test } from 'vitest';
 import { getOperationName } from '../..';
 
-describe('getOperationName', () => {
-  it('string', () => {
-    expect(getOperationName('query MyOp { some_model { id } another_model { id } }')).to.eql('MyOp');
-    expect(getOperationName('{ some_model { id } another_model { id } }')).to.eql(null);
-  });
+test('string', () => {
+  expect(getOperationName('query MyOp { some_model { id } another_model { id } }')).toBe('MyOp');
+  expect(getOperationName('{ some_model { id } another_model { id } }')).toBe(null);
+});
 
-  it('DocumentNode', () => {
-    expect(getOperationName(parse('query MyOp { some_model { id } another_model { id } }'))).to.eql('MyOp');
-    expect(getOperationName(parse('{ some_model { id } another_model { id } }'))).to.eql(null);
-  });
+test('DocumentNode', () => {
+  expect(getOperationName(parse('query MyOp { some_model { id } another_model { id } }'))).toBe('MyOp');
+  expect(getOperationName(parse('{ some_model { id } another_model { id } }'))).toBe(null);
 });

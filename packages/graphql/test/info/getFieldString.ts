@@ -1,6 +1,6 @@
-import { expect } from 'chai';
 import type { GraphQLResolveInfo } from 'graphql';
 import { buildSchema, graphql, versionInfo } from 'graphql';
+import { expect, test } from 'vitest';
 import { getFieldString } from '../..';
 
 const schema = buildSchema(`
@@ -55,342 +55,340 @@ async function getInfo(query: string, variables: { [key: string]: any } | undefi
   return info;
 }
 
-async function test(query: string, expected: string, variables: { [key: string]: any } | undefined) {
+async function check(query: string, expected: string, variables: { [key: string]: any } | undefined) {
   const info = await getInfo(query, variables);
   const actual = getFieldString(info);
-  expect(actual).to.eql(expected);
+  expect(actual).toStrictEqual(expected);
 }
 
-describe('getFieldString', () => {
-  it('basic query', async () => {
-    await test('{ someType { a b } }', 'a b', undefined);
-  });
+test('basic query', async () => {
+  await check('{ someType { a b } }', 'a b', undefined);
+});
 
-  it('get fields on scalar field', async () => {
-    await test('{ scalarField }', '', undefined);
-  });
+test('get fields on scalar field', async () => {
+  await check('{ scalarField }', '', undefined);
+});
 
-  it('argument', async () => {
-    await test(
-      `
-      {
-        someType {
-          a(y: "text", z: { g: RED, h: false })
-          b(k: [1, null, 3])
-        }
+test('argument', async () => {
+  await check(
+    `
+    {
+      someType {
+        a(y: "text", z: { g: RED, h: false })
+        b(k: [1, null, 3])
       }
+    }
+  `,
+    versionInfo.major >= 17
+      ? 'a(y: "text", z: { g: RED, h: false }) b(k: [1, null, 3])'
+      : 'a(y: "text", z: {g: RED, h: false}) b(k: [1, null, 3])',
+    undefined,
+  );
+});
+
+test('argument (with variables)', async () => {
+  await check(
+    `
+    query($k: [Int], $y: String) {
+      someType {
+        a(y: $y)
+        b(k: $k)
+      }
+    }
+  `,
+    'a(y: $y) b(k: $k)',
+    { y: 'text', k: [1, null, 3] },
+  );
+});
+
+test('fragment', async () => {
+  await check(
+    `
+    fragment Frag on SomeType {
+      a
+    }
+    { someType { ...Frag } }
     `,
-      versionInfo.major >= 17
-        ? 'a(y: "text", z: { g: RED, h: false }) b(k: [1, null, 3])'
-        : 'a(y: "text", z: {g: RED, h: false}) b(k: [1, null, 3])',
-      undefined,
-    );
-  });
+    'a',
+    undefined,
+  );
+});
 
-  it('argument (with variables)', async () => {
-    await test(
-      `
-      query($k: [Int], $y: String) {
-        someType {
-          a(y: $y)
-          b(k: $k)
-        }
-      }
+test('inline fragment', async () => {
+  await check(
+    `
+    { someType { ...on SomeType { a } } }
     `,
-      'a(y: $y) b(k: $k)',
-      { y: 'text', k: [1, null, 3] },
-    );
-  });
+    '... on SomeType { a }',
+    undefined,
+  );
+});
 
-  it('fragment', async () => {
-    await test(
-      `
-      fragment Frag on SomeType {
+test('@include false', async () => {
+  await check(
+    `
+    {
+      someType {
         a
+        b @include(if: false)
       }
-      { someType { ...Frag } }
-      `,
-      'a',
-      undefined,
-    );
-  });
+    }
+    `,
+    'a',
+    undefined,
+  );
+});
 
-  it('inline fragment', async () => {
-    await test(
-      `
-      { someType { ...on SomeType { a } } }
-      `,
-      '... on SomeType { a }',
-      undefined,
-    );
-  });
-
-  it('@include false', async () => {
-    await test(
-      `
-      {
-        someType {
-          a
-          b @include(if: false)
-        }
-      }
-      `,
-      'a',
-      undefined,
-    );
-  });
-
-  it('@include true', async () => {
-    await test(
-      `
-      {
-        someType {
-          a
-          b @include(if: true)
-        }
-      }
-      `,
-      'a b',
-      undefined,
-    );
-  });
-
-  it('@skip false', async () => {
-    await test(
-      `
-      {
-        someType {
-          a
-          b @skip(if: false)
-        }
-      }
-      `,
-      'a b',
-      undefined,
-    );
-  });
-
-  it('@skip true', async () => {
-    await test(
-      `
-      {
-        someType {
-          a
-          b @skip(if: true)
-        }
-      }
-      `,
-      'a',
-      undefined,
-    );
-  });
-
-  it('@include false @skip false', async () => {
-    await test(
-      `
-      {
-        someType {
-          b @include(if: false) @skip(if: false)
-        }
-      }
-      `,
-      '',
-      undefined,
-    );
-  });
-
-  it('@include false @skip true', async () => {
-    await test(
-      `
-      {
-        someType {
-          b @include(if: false) @skip(if: true)
-        }
-      }
-      `,
-      '',
-      undefined,
-    );
-  });
-
-  it('@include true @skip false', async () => {
-    await test(
-      `
-      {
-        someType {
-          b @include(if: true) @skip(if: false)
-        }
-      }
-      `,
-      'b',
-      undefined,
-    );
-  });
-
-  it('@include true @skip true', async () => {
-    await test(
-      `
-      {
-        someType {
-          b @include(if: true) @skip(if: true)
-        }
-      }
-      `,
-      '',
-      undefined,
-    );
-  });
-  it('@include variable false', async () => {
-    await test(
-      `
-      query($test: Boolean!){
-        someType {
-          b @include(if: $test)
-        }
-      }
-      `,
-      '',
-      { test: false },
-    );
-  });
-
-  it('@skip variable true', async () => {
-    await test(
-      `
-      query($test: Boolean!){
-        someType {
-          b @skip(if: $test)
-        }
-      }
-      `,
-      '',
-      { test: true },
-    );
-  });
-
-  it('nested fragments', async () => {
-    await test(
-      `
-      {
-        someType {
-          ...L1
-        }
-      }
-      fragment L1 on SomeType {
+test('@include true', async () => {
+  await check(
+    `
+    {
+      someType {
         a
-        ...L2
+        b @include(if: true)
       }
-      fragment L2 on SomeType {
+    }
+    `,
+    'a b',
+    undefined,
+  );
+});
+
+test('@skip false', async () => {
+  await check(
+    `
+    {
+      someType {
+        a
+        b @skip(if: false)
+      }
+    }
+    `,
+    'a b',
+    undefined,
+  );
+});
+
+test('@skip true', async () => {
+  await check(
+    `
+    {
+      someType {
+        a
+        b @skip(if: true)
+      }
+    }
+    `,
+    'a',
+    undefined,
+  );
+});
+
+test('@include false @skip false', async () => {
+  await check(
+    `
+    {
+      someType {
+        b @include(if: false) @skip(if: false)
+      }
+    }
+    `,
+    '',
+    undefined,
+  );
+});
+
+test('@include false @skip true', async () => {
+  await check(
+    `
+    {
+      someType {
+        b @include(if: false) @skip(if: true)
+      }
+    }
+    `,
+    '',
+    undefined,
+  );
+});
+
+test('@include true @skip false', async () => {
+  await check(
+    `
+    {
+      someType {
+        b @include(if: true) @skip(if: false)
+      }
+    }
+    `,
+    'b',
+    undefined,
+  );
+});
+
+test('@include true @skip true', async () => {
+  await check(
+    `
+    {
+      someType {
+        b @include(if: true) @skip(if: true)
+      }
+    }
+    `,
+    '',
+    undefined,
+  );
+});
+test('@include variable false', async () => {
+  await check(
+    `
+    query($test: Boolean!){
+      someType {
+        b @include(if: $test)
+      }
+    }
+    `,
+    '',
+    { test: false },
+  );
+});
+
+test('@skip variable true', async () => {
+  await check(
+    `
+    query($test: Boolean!){
+      someType {
+        b @skip(if: $test)
+      }
+    }
+    `,
+    '',
+    { test: true },
+  );
+});
+
+test('nested fragments', async () => {
+  await check(
+    `
+    {
+      someType {
+        ...L1
+      }
+    }
+    fragment L1 on SomeType {
+      a
+      ...L2
+    }
+    fragment L2 on SomeType {
+      b
+    }
+    `,
+    'a b',
+    undefined,
+  );
+});
+
+test('works with nested types', async () => {
+  await check(
+    `
+    {
+      someType {
+        a
         b
+        e {
+          x
+        }
       }
-      `,
-      'a b',
-      undefined,
-    );
-  });
+    }
+    `,
+    'a b e { x }',
+    undefined,
+  );
+});
 
-  it('works with nested types', async () => {
-    await test(
-      `
-      {
-        someType {
-          a
-          b
+test('works with doubly nested types', async () => {
+  await check(
+    `
+    {
+      someType {
+        a
+        b
+        e {
           e {
             x
           }
         }
       }
-      `,
-      'a b e { x }',
-      undefined,
-    );
-  });
+    }
+    `,
+    'a b e { e { x } }',
+    undefined,
+  );
+});
 
-  it('works with doubly nested types', async () => {
-    await test(
-      `
-      {
-        someType {
-          a
-          b
-          e {
-            e {
-              x
-            }
+test('works with nested types and fragments', async () => {
+  await check(
+    `
+    {
+      someType {
+        a
+        b
+        e {
+          ...F1
+        }
+      }
+    }
+    fragment F1 on NestedType {
+      x
+    }
+    `,
+    'a b e { x }',
+    undefined,
+  );
+});
+
+test('works with nested types and inline fragments', async () => {
+  await check(
+    `
+    {
+      someType {
+        a
+        b
+        e {
+          ... on NestedType {
+            x
           }
         }
       }
-      `,
-      'a b e { e { x } }',
-      undefined,
-    );
-  });
+    }
+    `,
+    'a b e { ... on NestedType { x } }',
+    undefined,
+  );
+});
 
-  it('works with nested types and fragments', async () => {
-    await test(
-      `
-      {
-        someType {
-          a
-          b
-          e {
-            ...F1
-          }
-        }
-      }
-      fragment F1 on NestedType {
-        x
-      }
-      `,
-      'a b e { x }',
-      undefined,
-    );
-  });
-
-  it('works with nested types and inline fragments', async () => {
-    await test(
-      `
-      {
-        someType {
-          a
-          b
-          e {
-            ... on NestedType {
-              x
-            }
-          }
-        }
-      }
-      `,
-      'a b e { ... on NestedType { x } }',
-      undefined,
-    );
-  });
-
-  it('works with super duper nested types', async () => {
-    await test(
-      `
-      {
-        someType {
-          a
-          b
+test('works with super duper nested types', async () => {
+  await check(
+    `
+    {
+      someType {
+        a
+        b
+        e {
           e {
             e {
               e {
                 e {
-                  e {
-                    x
-                  }
+                  x
                 }
               }
             }
           }
         }
       }
-      `,
-      'a b e { e { e { e { e { x } } } } }',
-      undefined,
-    );
-  });
+    }
+    `,
+    'a b e { e { e { e { e { x } } } } }',
+    undefined,
+  );
 });

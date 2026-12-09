@@ -1,6 +1,7 @@
-import express from 'express';
-import expressSession, { SessionData } from 'express-session';
-import log4js from 'log4js';
+import type express from 'express';
+import type expressSession from 'express-session';
+import type { SessionData } from 'express-session';
+import type log4js from 'log4js';
 export interface IExpressConfig {
     project_name?: string;
     project_root: string;

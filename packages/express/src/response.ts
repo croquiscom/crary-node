@@ -1,4 +1,4 @@
-import express from 'express';
+import type express from 'express';
 
 export function install(response: express.Response) {
   response.sendResult = function (status: number | object, obj: object, for_logging?: object) {
@@ -31,7 +31,7 @@ export function install(response: express.Response) {
     error = this.setError(error, cause);
     const table = (error as any)._table;
     const session = (this as any).req.session;
-    const description = table && table[(session && session.language) || 'en'];
+    const description = table?.[session?.language || 'en'];
     return this.type('application/json; charset=utf-8').status(status).json({
       description,
       error: error.message,

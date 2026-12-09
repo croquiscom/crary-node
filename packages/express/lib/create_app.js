@@ -1,5 +1,4 @@
 "use strict";
-/* eslint-disable prefer-spread */
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
     var desc = Object.getOwnPropertyDescriptor(m, k);
@@ -37,7 +36,7 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-const os_1 = __importDefault(require("os"));
+const node_os_1 = __importDefault(require("node:os"));
 const body_parser_1 = require("body-parser");
 const compression_1 = __importDefault(require("compression"));
 const connect_redis_1 = require("connect-redis");
@@ -152,14 +151,13 @@ function installCheck(router, config) {
         req.skip_logging = true;
         const data = {
             dir: config.project_root,
-            hostname: os_1.default.hostname(),
+            hostname: node_os_1.default.hostname(),
             memory: process.memoryUsage(),
             nodejs: process.version,
             session: true,
             uptime: process.uptime(),
             worker_num,
         };
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
         if (req.session == null) {
             data.session = false;
             res.status(400);

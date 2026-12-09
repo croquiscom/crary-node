@@ -1,16 +1,16 @@
-import fs from 'fs/promises';
+import fs from 'node:fs/promises';
 import type { ASTVisitor, ConstDirectiveNode } from 'graphql';
 import {
-  GraphQLInputObjectType,
-  GraphQLObjectType,
-  GraphQLSchema,
-  Kind,
-  TypeInfo,
   buildSchema,
+  type GraphQLInputObjectType,
+  type GraphQLObjectType,
+  type GraphQLSchema,
   isInputObjectType,
   isObjectType,
+  Kind,
   parse,
   print,
+  TypeInfo,
   visit,
   visitWithTypeInfo,
 } from 'graphql';
@@ -156,7 +156,6 @@ function showOfTypeOrField(schema: GraphQLSchema, type_or_field: string) {
       showType(type);
       const field_name = type_or_field.split('.')[1];
       const field = type.getFields()[field_name];
-      // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
       if (field) {
         const query_list = (field.extensions.query_list as string[] | undefined) || [];
         showQueryList(query_list);

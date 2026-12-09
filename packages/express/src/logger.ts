@@ -1,17 +1,15 @@
-import util from 'util';
+import util from 'node:util';
 import { parse as cookie_parse } from 'cookie';
-import express from 'express';
+import type express from 'express';
 import log4js from 'log4js';
 import onFinished from 'on-finished';
-import { IExpressConfig } from './config';
+import type { IExpressConfig } from './config';
 import { shrinkStackTrace } from './util';
 
 let tracer: any;
 let formats: any;
 try {
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   tracer = require('dd-trace');
-  // eslint-disable-next-line @typescript-eslint/no-require-imports
   formats = require('dd-trace/ext/formats');
 } catch {
   // ignore
@@ -38,7 +36,7 @@ log4js.addLayout('json', () => {
 export default (config: IExpressConfig) => {
   log4js.configure(config.log4js_config!);
   const logger = log4js.getLogger(config.project_name || 'express');
-  const project_root = config.project_root + '/';
+  const project_root = `${config.project_root}/`;
   const format = (req: express.Request, res: express.Response) => {
     if (req.skip_logging) {
       return '';
@@ -119,7 +117,7 @@ export default (config: IExpressConfig) => {
           if (this.O.es) {
             msg += this.O.es
               .map((line) => {
-                return '\n\t' + line;
+                return `\n\t${line}`;
               })
               .join('');
           }
@@ -152,7 +150,7 @@ export default (config: IExpressConfig) => {
         // url
         u: url,
         // http_version
-        v: req.httpVersionMajor + '.' + req.httpVersionMinor,
+        v: `${req.httpVersionMajor}.${req.httpVersionMinor}`,
       },
       // output(response)
       O: {
@@ -167,7 +165,7 @@ export default (config: IExpressConfig) => {
         // error.ignorable
         i: error_ignorable,
         // content_length
-        l: (res.__headers && res.__headers['Content-Length']) || '-',
+        l: res.__headers?.['Content-Length'] || '-',
         // result
         r: res.result_for_logging || res.result,
         // status

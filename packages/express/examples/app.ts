@@ -1,5 +1,5 @@
-import http from 'http';
-import path from 'path';
+import http from 'node:http';
+import path from 'node:path';
 import { createApp } from '..';
 import routes from './routes';
 
@@ -27,7 +27,6 @@ const app = createApp({
   },
 });
 
-// eslint-disable-next-line @typescript-eslint/no-misused-promises
 const server = http.createServer(app);
 
 server.listen(3000, () => {

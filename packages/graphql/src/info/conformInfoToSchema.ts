@@ -1,5 +1,5 @@
-import { DelegationContext, Transformer as DelegateTransformer } from '@graphql-tools/delegate';
-import { ExecutionRequest } from '@graphql-tools/utils';
+import { Transformer as DelegateTransformer, type DelegationContext } from '@graphql-tools/delegate';
+import type { ExecutionRequest } from '@graphql-tools/utils';
 import type {
   ArgumentNode,
   DocumentNode,
@@ -9,7 +9,7 @@ import type {
   SelectionNode,
   SelectionSetNode,
 } from 'graphql';
-import { GraphQLSchema, Kind, OperationTypeNode } from 'graphql';
+import { type GraphQLSchema, Kind, OperationTypeNode } from 'graphql';
 
 export function conformInfoToSchema<T extends GraphQLResolveInfo = GraphQLResolveInfo>(
   info: T,

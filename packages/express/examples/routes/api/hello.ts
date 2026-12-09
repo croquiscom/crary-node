@@ -1,4 +1,4 @@
-import { Router } from '../../..';
+import type { Router } from '../../..';
 
 export default (router: Router) => {
   // $ curl http://localhost:3000/api/hello?name=crary

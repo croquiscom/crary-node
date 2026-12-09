@@ -1,4 +1,4 @@
-import { DeepPartial } from '../../../src/config';
+import type { DeepPartial } from '../../../src/config';
 
 const Config = {
   project: 'sample',
