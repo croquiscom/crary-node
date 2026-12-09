@@ -1,22 +1,20 @@
 import { parse } from 'graphql';
-import { describe, expect, it } from 'vitest';
+import { expect, test } from 'vitest';
 import { getOperationNameOrFirstField } from '../..';
 
-describe('getOperationNameOrFirstField', () => {
-  it('string', () => {
-    expect(getOperationNameOrFirstField('query MyOp { some_model { id } another_model { id } }')).to.eql('MyOp');
-    expect(getOperationNameOrFirstField('{ some_model { id } another_model { id } }')).to.eql('some_model');
-  });
+test('string', () => {
+  expect(getOperationNameOrFirstField('query MyOp { some_model { id } another_model { id } }')).toBe('MyOp');
+  expect(getOperationNameOrFirstField('{ some_model { id } another_model { id } }')).toBe('some_model');
+});
 
-  it('DocumentNode', () => {
-    expect(getOperationNameOrFirstField(parse('query MyOp { some_model { id } another_model { id } }'))).to.eql('MyOp');
-    expect(getOperationNameOrFirstField(parse('{ some_model { id } another_model { id } }'))).to.eql('some_model');
-  });
+test('DocumentNode', () => {
+  expect(getOperationNameOrFirstField(parse('query MyOp { some_model { id } another_model { id } }'))).toBe('MyOp');
+  expect(getOperationNameOrFirstField(parse('{ some_model { id } another_model { id } }'))).toBe('some_model');
+});
 
-  it('ignore introspection field', () => {
-    expect(getOperationNameOrFirstField('query MyOp { __typename some_model { id } another_model { id } }')).to.eql(
-      'MyOp',
-    );
-    expect(getOperationNameOrFirstField('{ __typename some_model { id } another_model { id } }')).to.eql('some_model');
-  });
+test('ignore introspection field', () => {
+  expect(getOperationNameOrFirstField('query MyOp { __typename some_model { id } another_model { id } }')).toEqual(
+    'MyOp',
+  );
+  expect(getOperationNameOrFirstField('{ __typename some_model { id } another_model { id } }')).toBe('some_model');
 });

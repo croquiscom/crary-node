@@ -1,6 +1,6 @@
 import type { GraphQLResolveInfo } from 'graphql';
 import { buildSchema, graphql } from 'graphql';
-import { describe, expect, it } from 'vitest';
+import { expect, test } from 'vitest';
 import { getFieldList } from '../../lib';
 
 const schema = buildSchema(`
@@ -55,7 +55,7 @@ async function getInfo(query: string, variables: { [key: string]: any } | undefi
   return info;
 }
 
-async function test(
+async function check(
   query: string,
   expected: string[],
   variables: { [key: string]: any } | undefined,
@@ -64,316 +64,314 @@ async function test(
   const info = await getInfo(query, variables);
   const actual = getFieldList(info, fieldName);
   await graphql({ schema, source: query, variableValues: variables });
-  expect(actual).to.eql(expected);
+  expect(actual).toEqual(expected);
 }
 
-describe('getFieldList with field_path', () => {
-  it('basic query', async () => {
-    await test('{ someType { a b e { x } } }', ['x'], undefined, 'e');
-  });
+test('basic query', async () => {
+  await check('{ someType { a b e { x } } }', ['x'], undefined, 'e');
+});
 
-  it('get fields on scalar field', async () => {
-    await test('{ scalarField }', [], undefined, 'e');
-  });
+test('get fields on scalar field', async () => {
+  await check('{ scalarField }', [], undefined, 'e');
+});
 
-  it('fragment', async () => {
-    await test(
-      `
-      fragment Frag on SomeType {
+test('fragment', async () => {
+  await check(
+    `
+    fragment Frag on SomeType {
+      a
+      e { x }
+    }
+    { someType { ...Frag } }
+    `,
+    ['x'],
+    undefined,
+    'e',
+  );
+});
+
+test('inline fragment', async () => {
+  await check(
+    `
+    { someType { ...on SomeType { a e { x } } } }
+    `,
+    ['x'],
+    undefined,
+    'e',
+  );
+});
+
+test('@include false', async () => {
+  await check(
+    `
+    {
+      someType {
         a
-        e { x }
-      }
-      { someType { ...Frag } }
-      `,
-      ['x'],
-      undefined,
-      'e',
-    );
-  });
-
-  it('inline fragment', async () => {
-    await test(
-      `
-      { someType { ...on SomeType { a e { x } } } }
-      `,
-      ['x'],
-      undefined,
-      'e',
-    );
-  });
-
-  it('@include false', async () => {
-    await test(
-      `
-      {
-        someType {
-          a
-          e {
-            x @include(if: false)
-          }
-        }
-      }
-      `,
-      [],
-      undefined,
-      'e',
-    );
-  });
-
-  it('@include true', async () => {
-    await test(
-      `
-      {
-        someType {
-          a
-          e {
-            x @include(if: true)
-          }
-        }
-      }
-      `,
-      ['x'],
-      undefined,
-      'e',
-    );
-  });
-
-  it('@skip false', async () => {
-    await test(
-      `
-      {
-        someType {
-          a
-          e {
-            x @skip(if: false)
-          }
-        }
-      }
-      `,
-      ['x'],
-      undefined,
-      'e',
-    );
-  });
-
-  it('@skip true', async () => {
-    await test(
-      `
-      {
-        someType {
-          a
-          e {
-            x @skip(if: true)
-          }
-        }
-      }
-      `,
-      [],
-      undefined,
-      'e',
-    );
-  });
-
-  it('@include variable false', async () => {
-    await test(
-      `
-      query($test: Boolean!){
-        someType {
-          e {
-            x @include(if: $test)
-          }
-        }
-      }
-      `,
-      [],
-      { test: false },
-      'e',
-    );
-  });
-
-  it('@skip variable true', async () => {
-    await test(
-      `
-      query($test: Boolean!){
-        someType {
-          e {
-            x @skip(if: $test)
-          }
-        }
-      }
-      `,
-      [],
-      { test: true },
-      'e',
-    );
-  });
-
-  it('nested fragments', async () => {
-    await test(
-      `
-      {
-        someType {
-          ...L1
-        }
-      }
-      fragment L1 on SomeType {
-        a
-        ...L2
-      }
-      fragment L2 on SomeType {
         e {
+          x @include(if: false)
+        }
+      }
+    }
+    `,
+    [],
+    undefined,
+    'e',
+  );
+});
+
+test('@include true', async () => {
+  await check(
+    `
+    {
+      someType {
+        a
+        e {
+          x @include(if: true)
+        }
+      }
+    }
+    `,
+    ['x'],
+    undefined,
+    'e',
+  );
+});
+
+test('@skip false', async () => {
+  await check(
+    `
+    {
+      someType {
+        a
+        e {
+          x @skip(if: false)
+        }
+      }
+    }
+    `,
+    ['x'],
+    undefined,
+    'e',
+  );
+});
+
+test('@skip true', async () => {
+  await check(
+    `
+    {
+      someType {
+        a
+        e {
+          x @skip(if: true)
+        }
+      }
+    }
+    `,
+    [],
+    undefined,
+    'e',
+  );
+});
+
+test('@include variable false', async () => {
+  await check(
+    `
+    query($test: Boolean!){
+      someType {
+        e {
+          x @include(if: $test)
+        }
+      }
+    }
+    `,
+    [],
+    { test: false },
+    'e',
+  );
+});
+
+test('@skip variable true', async () => {
+  await check(
+    `
+    query($test: Boolean!){
+      someType {
+        e {
+          x @skip(if: $test)
+        }
+      }
+    }
+    `,
+    [],
+    { test: true },
+    'e',
+  );
+});
+
+test('nested fragments', async () => {
+  await check(
+    `
+    {
+      someType {
+        ...L1
+      }
+    }
+    fragment L1 on SomeType {
+      a
+      ...L2
+    }
+    fragment L2 on SomeType {
+      e {
+        x
+      }
+    }
+    `,
+    ['x'],
+    undefined,
+    'e',
+  );
+});
+
+test('works with nested types', async () => {
+  await check(
+    `
+    {
+      someType {
+        a
+        b
+        e {
+          e {
+            x
+          }
           x
         }
       }
-      `,
-      ['x'],
-      undefined,
-      'e',
-    );
-  });
+    }
+    `,
+    ['e.x', 'x'],
+    undefined,
+    'e',
+  );
+});
 
-  it('works with nested types', async () => {
-    await test(
-      `
-      {
-        someType {
-          a
-          b
+test('works with doubly nested types', async () => {
+  await check(
+    `
+    {
+      someType {
+        a
+        b
+        e {
           e {
             e {
               x
             }
-            x
           }
+          x
         }
       }
-      `,
-      ['e.x', 'x'],
-      undefined,
-      'e',
-    );
-  });
+    }
+    `,
+    ['e.e.x', 'x'],
+    undefined,
+    'e',
+  );
+});
 
-  it('works with doubly nested types', async () => {
-    await test(
-      `
-      {
-        someType {
-          a
-          b
-          e {
-            e {
-              e {
-                x
-              }
-            }
-            x
-          }
-        }
-      }
-      `,
-      ['e.e.x', 'x'],
-      undefined,
-      'e',
-    );
-  });
-
-  it('works with super duper nested types', async () => {
-    await test(
-      `
-      {
-        someType {
-          a
-          b
+test('works with super duper nested types', async () => {
+  await check(
+    `
+    {
+      someType {
+        a
+        b
+        e {
           e {
             e {
               e {
                 e {
-                  e {
-                    x
-                  }
+                  x
                 }
               }
             }
           }
         }
       }
-      `,
-      ['e.e.e.e.x'],
-      undefined,
-      'e',
-    );
-  });
-
-  it('works with length-1 array input', () =>
-    test(
-      `{
-    someType {
-      e {
-        e {
-          e {
-            e {
-              e {
-                x
-              }
-            }
-            x
-          }
-        }
-        x
-      }
     }
-  }`,
-      ['e.e.e.e.x', 'e.e.x', 'x'],
-      undefined,
-      ['e'],
-    ));
-
-  it('works with length-2 array input', () =>
-    test(
-      `{
-    someType {
-      e {
-        e {
-          e {
-            e {
-              e {
-                x
-              }
-            }
-            x
-          }
-        }
-        x
-      }
-    }
-  }`,
-      ['e.e.e.x', 'e.x'],
-      undefined,
-      ['e', 'e'],
-    ));
-
-  it('works with length-3 array input', () =>
-    test(
-      `{
-    someType {
-      e {
-        e {
-          e {
-            e {
-              e {
-                x
-              }
-            }
-            x
-          }
-        }
-        x
-      }
-    }
-  }`,
-      ['e.e.x', 'x'],
-      undefined,
-      ['e', 'e', 'e'],
-    ));
+    `,
+    ['e.e.e.e.x'],
+    undefined,
+    'e',
+  );
 });
+
+test('works with length-1 array input', () =>
+  check(
+    `{
+  someType {
+    e {
+      e {
+        e {
+          e {
+            e {
+              x
+            }
+          }
+          x
+        }
+      }
+      x
+    }
+  }
+}`,
+    ['e.e.e.e.x', 'e.e.x', 'x'],
+    undefined,
+    ['e'],
+  ));
+
+test('works with length-2 array input', () =>
+  check(
+    `{
+  someType {
+    e {
+      e {
+        e {
+          e {
+            e {
+              x
+            }
+          }
+          x
+        }
+      }
+      x
+    }
+  }
+}`,
+    ['e.e.e.x', 'e.x'],
+    undefined,
+    ['e', 'e'],
+  ));
+
+test('works with length-3 array input', () =>
+  check(
+    `{
+  someType {
+    e {
+      e {
+        e {
+          e {
+            e {
+              x
+            }
+          }
+          x
+        }
+      }
+      x
+    }
+  }
+}`,
+    ['e.e.x', 'x'],
+    undefined,
+    ['e', 'e', 'e'],
+  ));
