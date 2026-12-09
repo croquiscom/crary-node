@@ -58,7 +58,7 @@ async function getInfo(query: string, variables: { [key: string]: any } | undefi
 async function check(query: string, expected: string, variables: { [key: string]: any } | undefined) {
   const info = await getInfo(query, variables);
   const actual = getFieldString(info);
-  expect(actual).toEqual(expected);
+  expect(actual).toStrictEqual(expected);
 }
 
 test('basic query', async () => {

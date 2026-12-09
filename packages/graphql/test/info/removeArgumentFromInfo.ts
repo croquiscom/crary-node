@@ -33,7 +33,7 @@ test('remove', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = '{ getProducts { id name } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });
 
 test('remove value', async () => {
@@ -53,7 +53,7 @@ test('remove value', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = '{ getProducts { id name } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });
 
 test('remove non-exist', async () => {
@@ -75,7 +75,7 @@ test('remove non-exist', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = 'query ($text: String) { getProducts(text: $text) { id name } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });
 
 test('wrap', async () => {
@@ -97,5 +97,5 @@ test('wrap', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = '{ getProducts { id name } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });

@@ -64,7 +64,7 @@ async function check(
   const info = await getInfo(query, variables);
   const actual = getFieldList(info, fieldName);
   await graphql({ schema, source: query, variableValues: variables });
-  expect(actual).toEqual(expected);
+  expect(actual).toStrictEqual(expected);
 }
 
 test('basic query', async () => {

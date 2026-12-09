@@ -13,8 +13,8 @@ test('DocumentNode', () => {
 });
 
 test('ignore introspection field', () => {
-  expect(getOperationNameOrFirstField('query MyOp { __typename some_model { id } another_model { id } }')).toEqual(
-    'MyOp',
-  );
+  expect(
+    getOperationNameOrFirstField('query MyOp { __typename some_model { id } another_model { id } }'),
+  ).toStrictEqual('MyOp');
   expect(getOperationNameOrFirstField('{ __typename some_model { id } another_model { id } }')).toBe('some_model');
 });

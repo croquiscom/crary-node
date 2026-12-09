@@ -39,7 +39,7 @@ test('add', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = 'query ($text: String) { getProducts(text: $text, limit: 5) { id name } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });
 
 test('add to empty argument', async () => {
@@ -61,7 +61,7 @@ test('add to empty argument', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = '{ getProducts(limit: 5) { id name } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });
 
 test('add in path', async () => {
@@ -83,7 +83,7 @@ test('add in path', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = 'query ($text: String) { getProducts(text: $text) { id name(limit: 5) } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });
 
 test('add in deep path', async () => {
@@ -105,7 +105,7 @@ test('add in deep path', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = 'query ($text: String) { getProducts(text: $text) { id name supplier { id name(limit: 5) } } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });
 
 test('wrap', async () => {
@@ -127,5 +127,5 @@ test('wrap', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = 'query ($text: String) { getProducts(text: $text, limit: 5) { id name } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });

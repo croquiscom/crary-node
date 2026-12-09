@@ -39,7 +39,7 @@ test('add', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = 'query ($text: String) { getProducts(text: $text) { name id } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
   expect(getFieldString(newInfo)).toBe('name id');
 });
 
@@ -62,7 +62,7 @@ test('already exist', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = 'query ($text: String) { getProducts(text: $text) { id name } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });
 
 test('add in path', async () => {
@@ -84,7 +84,7 @@ test('add in path', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = 'query ($text: String) { getProducts(text: $text) { name supplier { name id } } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });
 
 test('add in path when path does not exist', async () => {
@@ -106,7 +106,7 @@ test('add in path when path does not exist', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = 'query ($text: String) { getProducts(text: $text) { name supplier { id } } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });
 
 test('wrap', async () => {
@@ -128,5 +128,5 @@ test('wrap', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = 'query ($text: String) { getProducts(text: $text) { name id } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });

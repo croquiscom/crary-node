@@ -24,7 +24,7 @@ test('hook', async () => {
       kind: Kind.DOCUMENT,
     };
     const expected = 'query ($_c_limit: Int) { getProducts(limit: $_c_limit) { id name } }';
-    expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+    expect(print(document).replace(/\s+/g, ' ').trim()).toBe(expected);
     called = true;
     return [];
   };

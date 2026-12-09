@@ -33,15 +33,15 @@ test('remove', async () => {
     contextValue: {},
     variableValues: { text: 'my' },
   });
-  expect(getFieldList(info)).toEqual(['id', 'name']);
+  expect(getFieldList(info)).toStrictEqual(['id', 'name']);
   const newInfo = removeFieldFromInfo(info, 'id');
-  expect(getFieldList(newInfo)).toEqual(['name']);
+  expect(getFieldList(newInfo)).toStrictEqual(['name']);
   const document: DocumentNode = {
     definitions: [newInfo.operation],
     kind: Kind.DOCUMENT,
   };
   const expected = 'query ($text: String) { getProducts(text: $text) { name } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });
 
 test('not exist', async () => {
@@ -63,7 +63,7 @@ test('not exist', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = 'query ($text: String) { getProducts(text: $text) { name } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });
 
 test('remove in path', async () => {
@@ -85,7 +85,7 @@ test('remove in path', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = 'query ($text: String) { getProducts(text: $text) { name supplier { name } } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });
 
 test('wrap', async () => {
@@ -107,7 +107,7 @@ test('wrap', async () => {
     kind: Kind.DOCUMENT,
   };
   const expected = 'query ($text: String) { getProducts(text: $text) { name } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });
 
 test('using fragment', async () => {
@@ -124,14 +124,14 @@ test('using fragment', async () => {
     contextValue: {},
     variableValues: { text: 'my' },
   });
-  expect(getFieldList(info)).toEqual(['id', 'name']);
+  expect(getFieldList(info)).toStrictEqual(['id', 'name']);
   const newInfo = removeFieldFromInfo(info, 'id');
-  expect(getFieldList(newInfo)).toEqual(['name']);
+  expect(getFieldList(newInfo)).toStrictEqual(['name']);
   const document: DocumentNode = {
     definitions: [...Object.values(newInfo.fragments), newInfo.operation],
     kind: Kind.DOCUMENT,
   };
   const expected =
     'fragment ProductFragment on Product { name } query ($text: String) { getProducts(text: $text) { ...ProductFragment } }';
-  expect(print(document).replace(/\s+/g, ' ').trim()).toEqual(expected);
+  expect(print(document).replace(/\s+/g, ' ').trim()).toStrictEqual(expected);
 });

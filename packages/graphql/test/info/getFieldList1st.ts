@@ -58,7 +58,7 @@ async function getInfo(query: string, variables: { [key: string]: any } | undefi
 async function check(query: string, expected: string[], variables: { [key: string]: any } | undefined) {
   const info = await getInfo(query, variables);
   const actual = getFieldList1st(info);
-  expect(actual).toEqual(expected);
+  expect(actual).toStrictEqual(expected);
 }
 
 test('basic query', async () => {
@@ -442,5 +442,5 @@ test('handles undefined directives', () => {
     variableValues: {},
   };
 
-  expect(getFieldList1st(info)).toEqual(['a', 'b']);
+  expect(getFieldList1st(info)).toStrictEqual(['a', 'b']);
 });

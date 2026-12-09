@@ -14,7 +14,7 @@ test('기본 설정을 로드한다', async () => {
   expect(prm).toBeDefined();
   expect(await prm).toBe('hello');
 
-  expect(config).toEqual({
+  expect(config).toStrictEqual({
     project: 'sample',
     nested: {
       env: 'default',
@@ -30,7 +30,7 @@ test('기본 설정을 로드한다', async () => {
 test('환경별 설정을 포함한다', () => {
   const config: any = loadConfig(`${__dirname}/sample`, undefined, 'my-env');
 
-  expect(config).toEqual({
+  expect(config).toStrictEqual({
     project: 'sample',
     nested: {
       env: 'my-env',
@@ -48,7 +48,7 @@ test('환경별 설정을 포함한다', () => {
 test('환경 설정에 기반이 되는 환경을 포함해 배열로 선언할 수 있다', () => {
   const config: any = loadConfig(`${__dirname}/sample`, undefined, 'my-env-alter');
 
-  expect(config).toEqual({
+  expect(config).toStrictEqual({
     project: 'sample',
     nested: {
       env: 'my-env-alter',
@@ -66,7 +66,7 @@ test('환경 설정에 기반이 되는 환경을 포함해 배열로 선언할 
 test('대체 설정 파일을 읽는다', () => {
   const config: any = loadConfig(`${__dirname}/sample`, undefined, 'dev-order-team');
 
-  expect(config).toEqual({
+  expect(config).toStrictEqual({
     project: 'sample',
     nested: {
       env: 'dev-default',

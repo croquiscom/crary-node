@@ -31,12 +31,12 @@ afterAll(async () => {
 test('timeout 이 없으면 그대로 요청한다', async () => {
   const response = await fetchWithTimeout(`${base_url}/`, { method: 'POST' });
   expect(response.ok).toBe(true);
-  expect(await response.json()).toEqual({ method: 'POST' });
+  expect(await response.json()).toStrictEqual({ method: 'POST' });
 });
 
 test('timeout 안에 응답하면 성공한다', async () => {
   const response = await fetchWithTimeout(`${base_url}/?delay=10`, { timeout: 1000 });
-  expect(await response.json()).toEqual({ method: 'GET' });
+  expect(await response.json()).toStrictEqual({ method: 'GET' });
 });
 
 test('timeout 을 넘기면 AbortError 로 실패한다', async () => {
@@ -60,7 +60,7 @@ test('본문을 읽는 동안에도 timeout 을 넘기면 AbortError 로 실패�
 
 test('timeout 안에 본문까지 받으면 성공한다', async () => {
   const response = await fetchWithTimeout(`${base_url}/?body_delay=10`, { timeout: 1000 });
-  expect(await response.json()).toEqual({ method: 'GET' });
+  expect(await response.json()).toStrictEqual({ method: 'GET' });
 });
 
 test('호출하는 쪽의 signal 도 함께 적용한다', async () => {

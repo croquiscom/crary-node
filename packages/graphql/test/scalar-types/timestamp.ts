@@ -91,7 +91,7 @@ describe('parseValue', () => {
     expect(result.data).toEqual({ query: true });
     expect(result).not.toHaveProperty('errors');
     expect(value).toBeInstanceOf(Date);
-    expect(value).toEqual(date);
+    expect(value).toStrictEqual(date);
   });
 
   test('invalid date - date string', async () => {
@@ -122,13 +122,13 @@ describe('parseValue', () => {
         input: new Date('2021-01-15T04:20Z').toISOString(),
       },
     });
-    expect(result.data).toEqual(undefined);
+    expect(result.data).toStrictEqual(undefined);
     const msg =
       versionInfo.major >= 17
         ? 'Variable "$input" has invalid value: Expected value of type "CrTimestamp", but encountered error "Value is not a valid timestamp: 2021-01-15T04:20:00.000Z"; found: "2021-01-15T04:20:00.000Z".'
         : 'Variable "$input" got invalid value "2021-01-15T04:20:00.000Z"; Expected type "CrTimestamp". Value is not a valid timestamp: 2021-01-15T04:20:00.000Z';
-    expect(result.errors![0].message).toEqual(msg);
-    expect(value).toEqual(undefined);
+    expect(result.errors![0].message).toStrictEqual(msg);
+    expect(value).toStrictEqual(undefined);
   });
 
   test('invalid date - normal string', async () => {
@@ -159,13 +159,13 @@ describe('parseValue', () => {
         input: 'a',
       },
     });
-    expect(result.data).toEqual(undefined);
+    expect(result.data).toStrictEqual(undefined);
     const msg =
       versionInfo.major >= 17
         ? 'Variable "$input" has invalid value: Expected value of type "CrTimestamp", but encountered error "Value is not a valid timestamp: a"; found: "a".'
         : 'Variable "$input" got invalid value "a"; Expected type "CrTimestamp". Value is not a valid timestamp: a';
-    expect(result.errors![0].message).toEqual(msg);
-    expect(value).toEqual(undefined);
+    expect(result.errors![0].message).toStrictEqual(msg);
+    expect(value).toStrictEqual(undefined);
   });
 });
 
@@ -196,7 +196,7 @@ describe('parseLiteral', () => {
     expect(result.data).toEqual({ query: true });
     expect(result).not.toHaveProperty('errors');
     expect(value).toBeInstanceOf(Date);
-    expect(value).toEqual(date);
+    expect(value).toStrictEqual(date);
   });
 
   test('invalid date - enum', async () => {
@@ -228,10 +228,10 @@ describe('parseLiteral', () => {
         }
       `,
     });
-    expect(result.data).toEqual(undefined);
+    expect(result.data).toStrictEqual(undefined);
     const msg = 'Can only parse numbers but got a: EnumValue';
-    expect(result.errors![0].message).toEqual(msg);
-    expect(value).toEqual(undefined);
+    expect(result.errors![0].message).toStrictEqual(msg);
+    expect(value).toStrictEqual(undefined);
   });
 
   test('invalid date - string', async () => {
@@ -263,9 +263,9 @@ describe('parseLiteral', () => {
         }
       `,
     });
-    expect(result.data).toEqual(undefined);
+    expect(result.data).toStrictEqual(undefined);
     const msg = 'Can only parse numbers but got a: StringValue';
-    expect(result.errors![0].message).toEqual(msg);
-    expect(value).toEqual(undefined);
+    expect(result.errors![0].message).toStrictEqual(msg);
+    expect(value).toStrictEqual(undefined);
   });
 });

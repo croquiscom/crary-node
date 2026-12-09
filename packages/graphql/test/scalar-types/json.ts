@@ -152,7 +152,7 @@ describe('parseValue', () => {
     });
     expect(result.data).toEqual({ query: true });
     expect(result).not.toHaveProperty('errors');
-    expect(value).toEqual({ foo: 59.12, bar: 'hello', doe: null });
+    expect(value).toStrictEqual({ foo: 59.12, bar: 'hello', doe: null });
   });
 });
 
@@ -356,10 +356,10 @@ describe('parseLiteral', () => {
         }
       `,
     });
-    expect(result.data).toEqual(undefined);
+    expect(result.data).toStrictEqual(undefined);
     const msg = 'Do not support EnumValue type';
-    expect(result.errors![0].message).toEqual(msg);
-    expect(value).toEqual(undefined);
+    expect(result.errors![0].message).toStrictEqual(msg);
+    expect(value).toStrictEqual(undefined);
   });
 
   test('complicate', async () => {
@@ -407,7 +407,7 @@ describe('parseLiteral', () => {
     });
     expect(result.data).toEqual({ query: true });
     expect(result).not.toHaveProperty('errors');
-    expect(value).toEqual({
+    expect(value).toStrictEqual({
       false: false,
       float: 152.73,
       int: 152,
