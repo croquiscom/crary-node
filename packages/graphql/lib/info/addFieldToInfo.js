@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.addFieldToInfo = addFieldToInfo;
-const graphql_1 = require("graphql");
+import { Kind } from 'graphql';
 function addFieldToFieldNode(fieldNode, path, name) {
     if (!fieldNode.selectionSet) {
         return fieldNode;
@@ -14,9 +11,9 @@ function addFieldToFieldNode(fieldNode, path, name) {
             return fieldNode;
         }
         const new_selection = {
-            kind: graphql_1.Kind.FIELD,
+            kind: Kind.FIELD,
             name: {
-                kind: graphql_1.Kind.NAME,
+                kind: Kind.NAME,
                 value: name,
             },
         };
@@ -34,7 +31,7 @@ function addFieldToFieldNode(fieldNode, path, name) {
             if (selection.kind === 'Field' && selection.name.value === path[0]) {
                 const target = selection.selectionSet
                     ? selection
-                    : { ...selection, selectionSet: { kind: graphql_1.Kind.SELECTION_SET, selections: [] } };
+                    : { ...selection, selectionSet: { kind: Kind.SELECTION_SET, selections: [] } };
                 return addFieldToFieldNode(target, path.slice(1), name);
             }
             return selection;
@@ -48,7 +45,7 @@ function addFieldToFieldNode(fieldNode, path, name) {
         };
     }
 }
-function addFieldToInfo(info, name, options = {}) {
+export function addFieldToInfo(info, name, options = {}) {
     const path = options.path ? options.path.split('.') : [];
     const fieldNode = addFieldToFieldNode(info.fieldNodes[0], path, name);
     return {
@@ -57,7 +54,7 @@ function addFieldToInfo(info, name, options = {}) {
         operation: {
             ...info.operation,
             selectionSet: {
-                kind: graphql_1.Kind.SELECTION_SET,
+                kind: Kind.SELECTION_SET,
                 selections: [fieldNode],
             },
         },

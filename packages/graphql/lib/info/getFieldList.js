@@ -1,8 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.getFieldList = getFieldList;
-exports.getFieldList1st = getFieldList1st;
-const common_1 = require("./common");
+import { isExcludedByDirective } from './common.js';
 function dotConcat(a, b) {
     return a ? `${a}.${b}` : b;
 }
@@ -14,7 +10,7 @@ function getFieldSet(info, nodes, prefix, depth) {
         return current;
     }, []);
     return selections.reduce((set, node) => {
-        if ((0, common_1.isExcludedByDirective)(info, node)) {
+        if (isExcludedByDirective(info, node)) {
             return set;
         }
         switch (node.kind) {
@@ -86,9 +82,9 @@ function getFieldListByDepth(info, field_path, depth) {
     }
     return Object.keys(getFieldSet(info, nodes, '', depth));
 }
-function getFieldList(info, field_path = []) {
+export function getFieldList(info, field_path = []) {
     return getFieldListByDepth(info, field_path, 99999);
 }
-function getFieldList1st(info, field_path = []) {
+export function getFieldList1st(info, field_path = []) {
     return getFieldListByDepth(info, field_path, 1);
 }

@@ -1,8 +1,8 @@
 import { expect, test } from 'vitest';
-import { loadConfig } from '../../src';
+import { loadConfig } from '../../src/index.js';
 
 test('기본 설정을 로드한다', async () => {
-  const config: any = loadConfig(`${__dirname}/sample`);
+  const config: any = loadConfig(`${import.meta.dirname}/sample`);
 
   const func = config?.nested?.func;
   delete config?.nested?.func;
@@ -28,7 +28,7 @@ test('기본 설정을 로드한다', async () => {
 });
 
 test('환경별 설정을 포함한다', () => {
-  const config: any = loadConfig(`${__dirname}/sample`, undefined, 'my-env');
+  const config: any = loadConfig(`${import.meta.dirname}/sample`, undefined, 'my-env');
 
   expect(config).toStrictEqual({
     project: 'sample',
@@ -46,7 +46,7 @@ test('환경별 설정을 포함한다', () => {
 });
 
 test('환경 설정에 기반이 되는 환경을 포함해 배열로 선언할 수 있다', () => {
-  const config: any = loadConfig(`${__dirname}/sample`, undefined, 'my-env-alter');
+  const config: any = loadConfig(`${import.meta.dirname}/sample`, undefined, 'my-env-alter');
 
   expect(config).toStrictEqual({
     project: 'sample',
@@ -64,7 +64,7 @@ test('환경 설정에 기반이 되는 환경을 포함해 배열로 선언할 
 });
 
 test('대체 설정 파일을 읽는다', () => {
-  const config: any = loadConfig(`${__dirname}/sample`, undefined, 'dev-order-team');
+  const config: any = loadConfig(`${import.meta.dirname}/sample`, undefined, 'dev-order-team');
 
   expect(config).toStrictEqual({
     project: 'sample',

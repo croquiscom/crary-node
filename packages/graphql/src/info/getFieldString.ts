@@ -7,7 +7,7 @@ import type {
   SelectionNode,
 } from 'graphql';
 import { print } from 'graphql';
-import { isExcludedByDirective } from './common';
+import { isExcludedByDirective } from './common.js';
 
 function getArgumentStringNode(nodes: readonly ArgumentNode[]): string {
   const result = nodes.reduce((values: string[], node: any) => {

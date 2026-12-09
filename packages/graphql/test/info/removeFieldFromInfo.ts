@@ -1,7 +1,7 @@
 import type { DocumentNode, GraphQLResolveInfo } from 'graphql';
 import { buildSchema, graphql, Kind, print } from 'graphql';
 import { expect, test } from 'vitest';
-import { getFieldList, removeFieldFromInfo, wrapInfo } from '../..';
+import { getFieldList, removeFieldFromInfo, wrapInfo } from '../../src/index.js';
 
 const schema = buildSchema(`
 type Supplier {

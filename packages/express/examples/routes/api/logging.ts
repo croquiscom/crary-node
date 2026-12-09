@@ -1,4 +1,4 @@
-import type { Router } from '../../..';
+import type { Router } from '../../../src/index.js';
 
 export default (router: Router) => {
   // 클라이언트에 보내는 데이터와 로깅 데이터를 다르게 주는 예제

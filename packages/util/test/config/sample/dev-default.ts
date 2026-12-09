@@ -1,4 +1,4 @@
-import type { BaseConfigType } from './default';
+import type { BaseConfigType } from './default.js';
 
 const Config: BaseConfigType = {
   nested: {

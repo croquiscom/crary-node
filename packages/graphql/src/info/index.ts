@@ -1,24 +1,24 @@
 import type { GraphQLInputType, GraphQLResolveInfo, GraphQLSchema } from 'graphql';
 
-import { addArgumentToInfo, type IAddArgumentToInfoOptions } from './addArgumentToInfo';
+import { addArgumentToInfo, type IAddArgumentToInfoOptions } from './addArgumentToInfo.js';
 
 export { addArgumentToInfo };
 
-import { addFieldToInfo, type IAddFieldToInfoOptions } from './addFieldToInfo';
+import { addFieldToInfo, type IAddFieldToInfoOptions } from './addFieldToInfo.js';
 
 export { addFieldToInfo };
 
-import { conformInfoToSchema } from './conformInfoToSchema';
+import { conformInfoToSchema } from './conformInfoToSchema.js';
 
-export { getFieldList, getFieldList1st } from './getFieldList';
-export { getFieldString } from './getFieldString';
+export { getFieldList, getFieldList1st } from './getFieldList.js';
+export { getFieldString } from './getFieldString.js';
 export { conformInfoToSchema };
 
-import { removeArgumentFromInfo } from './removeArgumentFromInfo';
+import { removeArgumentFromInfo } from './removeArgumentFromInfo.js';
 
 export { removeArgumentFromInfo };
 
-import { type IRemoveFieldFromInfoOptions, removeFieldFromInfo } from './removeFieldFromInfo';
+import { type IRemoveFieldFromInfoOptions, removeFieldFromInfo } from './removeFieldFromInfo.js';
 
 export { removeFieldFromInfo };
 

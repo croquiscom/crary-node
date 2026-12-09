@@ -1,7 +1,7 @@
 import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import { afterAll, beforeAll, expect, test } from 'vitest';
-import { fetchWithTimeout } from '../../src';
+import { fetchWithTimeout } from '../../src/index.js';
 
 let server: http.Server;
 let base_url: string;

@@ -1,7 +1,7 @@
 import fs from 'node:fs/promises';
 import type { ASTVisitor, ConstDirectiveNode } from 'graphql';
 import { buildSchema, Kind, parse, TypeInfo, visit, visitWithTypeInfo } from 'graphql';
-import { COLORS, extractQueryList } from './common';
+import { COLORS, extractQueryList } from './common.js';
 
 function isDeprecated(directives: readonly ConstDirectiveNode[] | undefined) {
   for (const directive of directives || []) {

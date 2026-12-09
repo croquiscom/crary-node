@@ -1,6 +1,6 @@
 import { parse, print } from 'graphql';
 import { expect, test } from 'vitest';
-import { replaceOperationName } from '../..';
+import { replaceOperationName } from '../../src/index.js';
 
 test('default', () => {
   const run = (query: string) => print(replaceOperationName(parse(query), 'NewOp'));

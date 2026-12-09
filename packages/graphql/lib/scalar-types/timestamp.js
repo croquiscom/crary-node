@@ -1,10 +1,7 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.CrTimestamp = void 0;
-const graphql_1 = require("graphql");
-const error_1 = require("graphql/error");
-const language_1 = require("graphql/language");
-exports.CrTimestamp = new graphql_1.GraphQLScalarType({
+import { GraphQLScalarType } from 'graphql';
+import { GraphQLError } from 'graphql/error';
+import { Kind } from 'graphql/language';
+export const CrTimestamp = new GraphQLScalarType({
     name: 'CrTimestamp',
     description: 'Serve Date object as timestamp',
     serialize(value) {
@@ -32,12 +29,12 @@ exports.CrTimestamp = new graphql_1.GraphQLScalarType({
         return date;
     },
     parseLiteral(valueAST) {
-        if (valueAST.kind !== language_1.Kind.INT && valueAST.kind !== language_1.Kind.FLOAT) {
-            throw new error_1.GraphQLError(`Can only parse numbers but got a: ${valueAST.kind}`);
+        if (valueAST.kind !== Kind.INT && valueAST.kind !== Kind.FLOAT) {
+            throw new GraphQLError(`Can only parse numbers but got a: ${valueAST.kind}`);
         }
         const result = new Date(Number(valueAST.value));
         if (Number.isNaN(result.getTime())) {
-            throw new error_1.GraphQLError(`Value is not a valid Date: ${valueAST.value}`);
+            throw new GraphQLError(`Value is not a valid Date: ${valueAST.value}`);
         }
         return result;
     },

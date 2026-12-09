@@ -1,5 +1,5 @@
 import type { FieldNode, FragmentDefinitionNode, GraphQLResolveInfo, InlineFragmentNode, SelectionNode } from 'graphql';
-import { isExcludedByDirective } from './common';
+import { isExcludedByDirective } from './common.js';
 
 function dotConcat(a: string, b: string) {
   return a ? `${a}.${b}` : b;

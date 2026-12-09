@@ -1,0 +1,4 @@
+query getUser { user(id: "1") { id name } }
+query getUsers($filter: UserFilter) { users(filter: $filter) { id nickname } }
+
+query getUserAgain { user(id: "2") { id } }

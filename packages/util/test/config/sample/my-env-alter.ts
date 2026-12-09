@@ -1,5 +1,5 @@
-import type { BaseConfigType } from './default';
-import MyEnvConfig from './my-env';
+import type { BaseConfigType } from './default.js';
+import MyEnvConfig from './my-env.js';
 
 const Config: BaseConfigType = {
   nested: {

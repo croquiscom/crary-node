@@ -3,12 +3,20 @@
   "version": "2.0.1",
   "description": "Croquis's library - graphql extension",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.15"
   },
+  "type": "module",
   "publishConfig": {
     "access": "public"
   },
-  "main": "./lib",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "main": "./lib/index.js",
   "types": "./lib/index.d.ts",
   "bin": {
     "check-deprecated": "./bin/check-deprecated"
@@ -31,11 +39,11 @@
   },
   "homepage": "https://github.com/croquiscom/crary-node",
   "dependencies": {
-    "@graphql-tools/delegate": "^12.3.6",
+    "@graphql-tools/delegate": "^13.0.0",
     "@graphql-tools/utils": "^13.2.3"
   },
   "devDependencies": {
-    "@graphql-tools/stitch": "^10.4.6",
+    "@graphql-tools/stitch": "^11.0.0",
     "@types/node": "^26.6.11",
     "graphql": "^17.1.0",
     "rimraf": "^6.1.4",

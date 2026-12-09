@@ -1,6 +1,6 @@
-import type { Router } from '../..';
+import type { Router } from '../../src/index.js';
 
-import routes_api from './api';
+import routes_api from './api/index.js';
 
 function routes_root(router: Router) {
   router.all('*splat', (req, res) => {

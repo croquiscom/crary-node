@@ -1,11 +1,8 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.getFieldString = getFieldString;
-const graphql_1 = require("graphql");
-const common_1 = require("./common");
+import { print } from 'graphql';
+import { isExcludedByDirective } from './common.js';
 function getArgumentStringNode(nodes) {
     const result = nodes.reduce((values, node) => {
-        values.push((0, graphql_1.print)(node));
+        values.push(print(node));
         return values;
     }, []);
     return result.join(', ');
@@ -18,7 +15,7 @@ function getFieldStringNode(info, nodes) {
         return current;
     }, []);
     const result = selections.reduce((values, node) => {
-        if ((0, common_1.isExcludedByDirective)(info, node)) {
+        if (isExcludedByDirective(info, node)) {
             return values;
         }
         switch (node.kind) {
@@ -48,6 +45,6 @@ function getFieldStringNode(info, nodes) {
     }, []);
     return result.join(' ');
 }
-function getFieldString(info) {
+export function getFieldString(info) {
     return getFieldStringNode(info, info.fieldNodes);
 }

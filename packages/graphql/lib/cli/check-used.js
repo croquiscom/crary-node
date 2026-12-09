@@ -1,12 +1,6 @@
-"use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.run = run;
-const promises_1 = __importDefault(require("node:fs/promises"));
-const graphql_1 = require("graphql");
-const common_1 = require("./common");
+import fs from 'node:fs/promises';
+import { buildSchema, isInputObjectType, isObjectType, Kind, parse, print, TypeInfo, visit, visitWithTypeInfo, } from 'graphql';
+import { COLORS } from './common.js';
 function isDeprecated(directives) {
     for (const directive of directives || []) {
         if (directive.name.value === 'deprecated') {
@@ -16,17 +10,17 @@ function isDeprecated(directives) {
     return false;
 }
 async function check(schema_file, query_list_file) {
-    const schema = (0, graphql_1.buildSchema)(await promises_1.default.readFile(schema_file, 'utf-8'));
-    const query_list = (await promises_1.default.readFile(query_list_file, 'utf-8')).split('\n');
+    const schema = buildSchema(await fs.readFile(schema_file, 'utf-8'));
+    const query_list = (await fs.readFile(query_list_file, 'utf-8')).split('\n');
     for (const query of query_list) {
         if (!query) {
             continue;
         }
-        const parsed_query = (0, graphql_1.parse)(query);
-        const type_info = new graphql_1.TypeInfo(schema);
+        const parsed_query = parse(query);
+        const type_info = new TypeInfo(schema);
         const visitor = {
             enter(node) {
-                if (node.kind === graphql_1.Kind.NAMED_TYPE) {
+                if (node.kind === Kind.NAMED_TYPE) {
                     const name = node.name.value;
                     const type = schema.getType(name);
                     if (type) {
@@ -36,7 +30,7 @@ async function check(schema_file, query_list_file) {
                         };
                     }
                 }
-                if (node.kind === graphql_1.Kind.FIELD) {
+                if (node.kind === Kind.FIELD) {
                     const field = type_info.getFieldDef();
                     if (field) {
                         field.extensions = {
@@ -58,7 +52,7 @@ async function check(schema_file, query_list_file) {
                 }
             },
         };
-        (0, graphql_1.visit)(parsed_query, (0, graphql_1.visitWithTypeInfo)(type_info, visitor));
+        visit(parsed_query, visitWithTypeInfo(type_info, visitor));
     }
     return schema;
 }
@@ -68,31 +62,31 @@ function showAll(schema) {
         if (type.name.startsWith('__')) {
             continue;
         }
-        if ((0, graphql_1.isInputObjectType)(type) || (0, graphql_1.isObjectType)(type)) {
+        if (isInputObjectType(type) || isObjectType(type)) {
             showType(type);
         }
     }
 }
 function showType(type) {
-    const type_str = (0, graphql_1.isInputObjectType)(type) ? 'input' : 'type';
+    const type_str = isInputObjectType(type) ? 'input' : 'type';
     const has_used_field = Object.values(type.getFields()).some((field) => field.extensions.used);
     const is_type_deprecated = isDeprecated(type.astNode?.directives);
     let type_status = '';
     if (type.extensions.used) {
         type_status = is_type_deprecated
-            ? `${common_1.COLORS.RED}used(deprecated)${common_1.COLORS.RESET}`
-            : `${common_1.COLORS.GREEN}used${common_1.COLORS.RESET}`;
+            ? `${COLORS.RED}used(deprecated)${COLORS.RESET}`
+            : `${COLORS.GREEN}used${COLORS.RESET}`;
     }
     else {
         if (has_used_field) {
             type_status = is_type_deprecated
-                ? `${common_1.COLORS.RED}no reference(deprecated)${common_1.COLORS.RESET}`
-                : `${common_1.COLORS.BLUE}no reference${common_1.COLORS.RESET}`;
+                ? `${COLORS.RED}no reference(deprecated)${COLORS.RESET}`
+                : `${COLORS.BLUE}no reference${COLORS.RESET}`;
         }
         else {
             type_status = is_type_deprecated
-                ? `${common_1.COLORS.RED}never(deprecated)${common_1.COLORS.RESET}`
-                : `${common_1.COLORS.RED}never${common_1.COLORS.RESET}`;
+                ? `${COLORS.RED}never(deprecated)${COLORS.RESET}`
+                : `${COLORS.RED}never${COLORS.RESET}`;
         }
     }
     console.log(`${type_str} ${type.name}: ${type_status}`);
@@ -101,13 +95,13 @@ function showType(type) {
         let field_status = '';
         if (field.extensions.used) {
             field_status = is_field_deprecated
-                ? `${common_1.COLORS.RED}used(deprecated)${common_1.COLORS.RESET}`
-                : `${common_1.COLORS.GREEN}used${common_1.COLORS.RESET}`;
+                ? `${COLORS.RED}used(deprecated)${COLORS.RESET}`
+                : `${COLORS.GREEN}used${COLORS.RESET}`;
         }
         else {
             field_status = is_field_deprecated
-                ? `${common_1.COLORS.RED}never(deprecated)${common_1.COLORS.RESET}`
-                : `${common_1.COLORS.RED}never${common_1.COLORS.RESET}`;
+                ? `${COLORS.RED}never(deprecated)${COLORS.RESET}`
+                : `${COLORS.RED}never${COLORS.RESET}`;
         }
         console.log(`  ${type.name}.${field.name}: ${field_status}`);
         if ('args' in field) {
@@ -116,13 +110,13 @@ function showType(type) {
                 let arg_status = '';
                 if (arg.extensions.used) {
                     arg_status = is_arg_deprecated
-                        ? `${common_1.COLORS.RED}used(deprecated)${common_1.COLORS.RESET}`
-                        : `${common_1.COLORS.GREEN}used${common_1.COLORS.RESET}`;
+                        ? `${COLORS.RED}used(deprecated)${COLORS.RESET}`
+                        : `${COLORS.GREEN}used${COLORS.RESET}`;
                 }
                 else {
                     arg_status = is_arg_deprecated
-                        ? `${common_1.COLORS.RED}never(deprecated)${common_1.COLORS.RESET}`
-                        : `${common_1.COLORS.RED}never${common_1.COLORS.RESET}`;
+                        ? `${COLORS.RED}never(deprecated)${COLORS.RESET}`
+                        : `${COLORS.RED}never${COLORS.RESET}`;
                 }
                 console.log(`    (${arg.name}): ${arg_status}`);
             }
@@ -132,7 +126,7 @@ function showType(type) {
 function showOfTypeOrField(schema, type_or_field) {
     const types = Object.values(schema.getTypeMap());
     for (const type of types) {
-        if (!((0, graphql_1.isInputObjectType)(type) || (0, graphql_1.isObjectType)(type))) {
+        if (!(isInputObjectType(type) || isObjectType(type))) {
             continue;
         }
         if (type.name === type_or_field) {
@@ -163,9 +157,9 @@ function showQueryList(query_list) {
 }
 function showQuery(query) {
     console.log('-'.repeat(120));
-    console.log((0, graphql_1.print)((0, graphql_1.parse)(query)));
+    console.log(print(parse(query)));
 }
-async function run(argv) {
+export async function run(argv) {
     if (argv.length < 4) {
         throw new Error('Usage: check-used <schema file> <query list> [type or field]');
     }

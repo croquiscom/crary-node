@@ -1,7 +1,4 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.fetchWithTimeout = fetchWithTimeout;
-async function fetchWithTimeout(input, init) {
+export async function fetchWithTimeout(input, init) {
     const { timeout, ...rest } = init ?? {};
     if (!timeout || !(timeout > 0)) {
         return await fetch(input, rest);

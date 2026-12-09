@@ -1,7 +1,7 @@
 import { stitchSchemas } from '@graphql-tools/stitch';
 import { buildSchema, graphql } from 'graphql';
 import { expect, test } from 'vitest';
-import { conformInfoToSchema, getFieldString, wrapInfo } from '../..';
+import { conformInfoToSchema, getFieldString, wrapInfo } from '../../src/index.js';
 
 const product_schema = buildSchema(`
 type Product {

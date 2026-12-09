@@ -1,21 +1,16 @@
-"use strict";
-Object.defineProperty(exports, "__esModule", { value: true });
-exports.getVariableValues = getVariableValues;
-exports.addVariableValue = addVariableValue;
-exports.isExcludedByDirective = isExcludedByDirective;
-const graphql_1 = require("graphql");
+import { versionInfo } from 'graphql';
 /**
  * graphql 17부터 info.variableValues가 { sources, coerced } 구조로 바뀌었다.
  */
-const IS_VARIABLE_VALUES_STRUCTURED = graphql_1.versionInfo.major >= 17;
-function getVariableValues(info) {
+const IS_VARIABLE_VALUES_STRUCTURED = versionInfo.major >= 17;
+export function getVariableValues(info) {
     const variableValues = info.variableValues;
     if (IS_VARIABLE_VALUES_STRUCTURED) {
         return variableValues.coerced;
     }
     return variableValues;
 }
-function addVariableValue(info, name, value, type) {
+export function addVariableValue(info, name, value, type) {
     const variableValues = info.variableValues;
     if (IS_VARIABLE_VALUES_STRUCTURED) {
         const { sources, coerced } = variableValues;
@@ -40,7 +35,7 @@ function getBooleanArgumentValue(info, node) {
     }
     return false;
 }
-function isExcludedByDirective(info, node) {
+export function isExcludedByDirective(info, node) {
     const directives = node.directives || [];
     let isExcluded = false;
     directives.forEach((directive) => {

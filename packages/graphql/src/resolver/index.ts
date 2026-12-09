@@ -1,2 +1,2 @@
-export { hookResolver } from './hookResolver';
-export { hookResolverAddArgument } from './hookResolverAddArgument';
+export { hookResolver } from './hookResolver.js';
+export { hookResolverAddArgument } from './hookResolverAddArgument.js';

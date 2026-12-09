@@ -1,6 +1,6 @@
 import { GraphQLBoolean, GraphQLObjectType, GraphQLSchema, graphql, versionInfo } from 'graphql';
 import { describe, expect, test } from 'vitest';
-import { CrTimestamp } from '../..';
+import { CrTimestamp } from '../../src/index.js';
 
 describe('serialize', () => {
   test('valid date', async () => {

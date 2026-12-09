@@ -1,13 +1,11 @@
-"use strict";
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-const node_util_1 = __importDefault(require("node:util"));
-const cookie_1 = require("cookie");
-const log4js_1 = __importDefault(require("log4js"));
-const on_finished_1 = __importDefault(require("on-finished"));
-const util_1 = require("./util");
+import { createRequire } from 'node:module';
+import util from 'node:util';
+import { parseCookie } from 'cookie';
+import log4js from 'log4js';
+import onFinished from 'on-finished';
+import { shrinkStackTrace } from './util.js';
+// dd-trace is optional, so load it synchronously only when it is installed
+const require = createRequire(import.meta.url);
 let tracer;
 let formats;
 try {
@@ -17,7 +15,7 @@ try {
 catch {
     // ignore
 }
-log4js_1.default.addLayout('json', () => {
+log4js.addLayout('json', () => {
     return (logEvent) => {
         const data = logEvent.data[0].toJSON();
         if (tracer) {
@@ -34,9 +32,9 @@ log4js_1.default.addLayout('json', () => {
         });
     };
 });
-exports.default = (config) => {
-    log4js_1.default.configure(config.log4js_config);
-    const logger = log4js_1.default.getLogger(config.project_name || 'express');
+export default (config) => {
+    log4js.configure(config.log4js_config);
+    const logger = log4js.getLogger(config.project_name || 'express');
     const project_root = `${config.project_root}/`;
     const format = (req, res) => {
         if (req.skip_logging) {
@@ -53,7 +51,7 @@ exports.default = (config) => {
             error_ignorable = e.ignorable;
             error_message = e._code || e.message;
             if (!e._code && e.stack) {
-                error_stack = (0, util_1.shrinkStackTrace)(e.stack, project_root, 3);
+                error_stack = shrinkStackTrace(e.stack, project_root, 3);
             }
             e = e.cause;
             if (e) {
@@ -70,7 +68,7 @@ exports.default = (config) => {
         }
         let given_session;
         if (req.headers.cookie) {
-            const cookies = (0, cookie_1.parse)(req.headers.cookie);
+            const cookies = parseCookie(req.headers.cookie);
             const raw = cookies[config.session?.name ?? 'connect.sid'];
             if (raw && raw.substring(0, 2) === 's:') {
                 given_session = raw.slice(2, raw.lastIndexOf('.'));
@@ -103,7 +101,7 @@ exports.default = (config) => {
                     error_ignorable: this.O.i,
                 };
             },
-            [node_util_1.default.inspect.custom]() {
+            [util.inspect.custom]() {
                 let msg = `<${this.C.s.substr(0, 6)}> [${this.C.t}ms] ${this.C.a} - -`;
                 msg += ` "${this.I.m} ${this.I.u} HTTP/${this.I.v}" ${this.O.s} ${this.O.l} "${this.I.r}" "${this.I.a}"`;
                 msg += `\n\tI] q: ${JSON.stringify(this.I.q)}, b: ${JSON.stringify(this.I.b)}, f: ${JSON.stringify(this.I.f)}`;
@@ -190,15 +188,15 @@ exports.default = (config) => {
             res.__headers = headers || {};
             return ret;
         };
-        (0, on_finished_1.default)(res, () => {
+        onFinished(res, () => {
             res.responseTime = Date.now() - start;
             // status code response level handling
-            let level = log4js_1.default.levels.INFO;
+            let level = log4js.levels.INFO;
             if (res.statusCode >= 300) {
-                level = log4js_1.default.levels.WARN;
+                level = log4js.levels.WARN;
             }
             if (res.statusCode >= 400) {
-                level = log4js_1.default.levels.ERROR;
+                level = log4js.levels.ERROR;
             }
             const line = format(req, res);
             if (line) {
