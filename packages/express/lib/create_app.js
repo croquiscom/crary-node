@@ -6,7 +6,7 @@ import cookieParser from 'cookie-parser';
 import express from 'express';
 import expressSession from 'express-session';
 import { hidePoweredBy } from 'helmet';
-import { Redis } from 'ioredis';
+import { createClient } from 'redis';
 import logger from './logger.js';
 import * as response from './response.js';
 function wrapPromise(args) {
@@ -55,24 +55,27 @@ function setupSession(app, config) {
         return;
     }
     const customExpressSession = config.session.custom_module ?? expressSession;
-    const port = config.session.redis?.port ?? 6379;
-    const host = config.session.redis?.host ?? '127.0.0.1';
-    const redis_client = new Redis({
-        port,
-        host,
-        db: config.session.redis?.db,
-        connectionName: config.session.redis_connection_name,
+    const redis_client = createClient({
+        socket: {
+            host: config.session.redis?.host ?? '127.0.0.1',
+            port: config.session.redis?.port ?? 6379,
+        },
+        database: config.session.redis?.db,
+        password: config.session.redis?.password,
+        name: config.session.redis_connection_name,
     });
+    // node-redis reconnects by itself; without an error listener an error would crash the process
+    redis_client.on('error', (error) => {
+        console.error('Redis client for express session error:', error);
+    });
+    redis_client.connect().catch(() => {
+        // reported through the error event
+    });
+    app.session_redis_client = redis_client;
     const session_store = new RedisStore({
         client: redis_client,
         ttl: config.session.custom_ttl ?? config.session.ttl,
         prefix: config.session.redis_store_prefix ? `${config.session.redis_store_prefix}:sess:` : undefined,
-    });
-    session_store.on('disconnect', () => {
-        console.log('RedisStore for express is disconnected. Exit the process...');
-        setTimeout(() => {
-            process.exit(0);
-        }, 1000);
     });
     const session_middleware = customExpressSession({
         cookie: {
