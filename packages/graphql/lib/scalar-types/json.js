@@ -1,6 +1,4 @@
-import { GraphQLScalarType } from 'graphql';
-import { GraphQLError } from 'graphql/error';
-import { Kind } from 'graphql/language';
+import { GraphQLError, GraphQLScalarType, Kind } from 'graphql';
 function parseLiteral(valueAST, variables) {
     switch (valueAST.kind) {
         case Kind.STRING:

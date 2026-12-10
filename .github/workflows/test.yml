@@ -40,3 +40,12 @@ jobs:
 
       - name: Build
         run: pnpm run build
+
+      # graphql is a peer dependency (^16 || ^17) and the repository tests with 17
+      - name: Test crary-graphql with graphql 16
+        working-directory: packages/graphql
+        run: |
+          pnpm add -D graphql@^16.14.0
+          pnpm run test
+          pnpm run build
+          node --input-type=module -e "await import('./lib/index.js')"
