@@ -1,6 +1,4 @@
-import { GraphQLScalarType } from 'graphql';
-import { GraphQLError } from 'graphql/error';
-import { Kind } from 'graphql/language';
+import { GraphQLError, GraphQLScalarType, Kind } from 'graphql';
 
 export const CrTimestamp = new GraphQLScalarType({
   name: 'CrTimestamp',

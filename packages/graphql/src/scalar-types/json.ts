@@ -1,7 +1,5 @@
 import type { ValueNode } from 'graphql';
-import { GraphQLScalarType } from 'graphql';
-import { GraphQLError } from 'graphql/error';
-import { Kind } from 'graphql/language';
+import { GraphQLError, GraphQLScalarType, Kind } from 'graphql';
 
 function parseLiteral(valueAST: ValueNode, variables: { [key: string]: any } | undefined | null): any {
   switch (valueAST.kind) {
